@@ -30,14 +30,16 @@ def upload():
         ("js/app.js", f"{remote_root}/js/app.js"),
         ("js/taiping_atlas_data.js", f"{remote_root}/js/taiping_atlas_data.js"),
         ("js/taiping_atlas_texts.js", f"{remote_root}/js/taiping_atlas_texts.js"),
-        ("data/taiping_huanyuji_distances.json", f"{remote_root}/data/taiping_huanyuji_distances.json"),
-        ("data/taiping_huanyuji_distances.csv", f"{remote_root}/data/taiping_huanyuji_distances.csv"),
+        ("data/taiping_huanyuji_siyi.json", f"{remote_root}/data/taiping_huanyuji_siyi.json"),
         ("data/taiping_huanyuji_prefectures.json", f"{remote_root}/data/taiping_huanyuji_prefectures.json"),
         ("data/taiping_huanyuji_prefectures_geo.json", f"{remote_root}/data/taiping_huanyuji_prefectures_geo.json"),
+        ("data/taiping_huanyuji_counties.json", f"{remote_root}/data/taiping_huanyuji_counties.json"),
+        ("data/taiping_huanyuji_landmarks.json", f"{remote_root}/data/taiping_huanyuji_landmarks.json"),
+        ("data/taiping_huanyuji_distances.json", f"{remote_root}/data/taiping_huanyuji_distances.json"),
+        ("data/taiping_huanyuji_distances.csv", f"{remote_root}/data/taiping_huanyuji_distances.csv"),
         ("geojson/distance_network.geojson", f"{remote_root}/geojson/distance_network.geojson"),
         ("geojson/prefectures.geojson", f"{remote_root}/geojson/prefectures.geojson"),
-        ("原文/卷142.txt", f"{remote_root}/原文/卷142.txt"),
-        ("原文/卷145.txt", f"{remote_root}/原文/卷145.txt"),
+        ("geojson/siyi_states.geojson", f"{remote_root}/geojson/siyi_states.geojson"),
     ]
 
     total_files = len(files_to_upload)
