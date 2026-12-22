@@ -21,6 +21,14 @@
     return Number(n).toLocaleString('ja-JP');
   }
 
+  function normalizeSearchText(str) {
+    const api = window.TaipingSearchNorm;
+    if (api && typeof api.normalize === 'function') return api.normalize(str);
+    const s = String(str == null ? '' : str);
+    const base = typeof s.normalize === 'function' ? s.normalize('NFKC') : s;
+    return base.toLowerCase();
+  }
+
   class MercatorProjector {
     constructor(width, height, bounds) {
       this.width = width;
@@ -1741,23 +1749,32 @@
 
     _runSearch(q, resList) {
       const hits = [];
+      const qNorm = normalizeSearchText(q);
+      const matches = (text) => normalizeSearchText(text).includes(qNorm);
       // 1. Prefectures & Products & Figures
       for (const p of this.data.prefectures) {
-        if (p.name.includes(q) || (p.jun_name && p.jun_name.includes(q)) || (p.seat && p.seat.includes(q))) {
+        if (matches(p.name) || (p.jun_name && matches(p.jun_name)) || (p.seat && matches(p.seat))) {
           hits.push({
             label: `【州府】${p.name}（${p.dao} · ${p.vol}）`,
             sub: `治所: ${p.seat} · 皇朝戸: ${p.song_total_households != null ? fmtNum(p.song_total_households) + '戸' : (p.household_note || '記載なし')}`,
             act: () => this.openPrefectureDetail(p, true),
           });
-        } else if (p.products && p.products.some((pr) => pr.includes(q))) {
+        } else if (p.products && p.products.some((pr) => matches(pr))) {
+          const mProd = p.products.find((pr) => matches(pr)) || q;
           hits.push({
-            label: `【土産: ${q}】${p.name}（${p.dao}）`,
+            label: `【土産: ${mProd}】${p.name}（${p.dao}）`,
             sub: `土産: ${p.products.join('・')}`,
             act: () => this.openPrefectureDetail(p, true),
           });
-        } else if (p.figures && p.figures.some((fg) => fg.includes(q))) {
-          const figsJa = p.figures_ja && p.figures_ja.length ? p.figures_ja : p.figures;
-          const mFig = figsJa.find((fg) => fg.includes(q)) || p.figures.find((fg) => fg.includes(q));
+        } else if (
+          (p.figures && p.figures.some((fg) => matches(fg))) ||
+          (p.figures_ja && p.figures_ja.some((fg) => matches(fg)))
+        ) {
+          const figsJa = p.figures_ja && p.figures_ja.length ? p.figures_ja : [];
+          const mFig =
+            figsJa.find((fg) => matches(fg)) ||
+            (p.figures || []).find((fg) => matches(fg)) ||
+            q;
           hits.push({
             label: `【人物】${p.name}（${p.dao}）`,
             sub: mFig,
@@ -1770,7 +1787,7 @@
       // 2. Counties
       if (hits.length < 25) {
         for (const c of this.data.counties) {
-          if (c.name.includes(q)) {
+          if (matches(c.name)) {
             hits.push({
               label: `【県】${c.name}（${c.prefecture} · ${c.dao}）`,
               sub: (c.intro_ja || c.intro || '').slice(0, 50),
@@ -1784,7 +1801,7 @@
       // 3. Landmarks
       if (hits.length < 25) {
         for (const lm of this.data.landmarks) {
-          if (lm.n.includes(q)) {
+          if (matches(lm.n)) {
             hits.push({
               label: `【${lm.c}】${lm.n}（${lm.p}${lm.cnty}）`,
               sub: (lm.desc_ja || lm.desc || '').slice(0, 55),
@@ -1798,7 +1815,7 @@
       // 4. Si-Yi
       if (hits.length < 25) {
         for (const s of this.data.siyi) {
-          if (s.name.includes(q)) {
+          if (matches(s.name)) {
             hits.push({
               label: `【四夷】${s.name}（${s.dao} · ${s.vol}）`,
               sub: (s.history_ja || s.history || s.short_preview || '').slice(0, 50),
