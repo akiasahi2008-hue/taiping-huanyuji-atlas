@@ -61,15 +61,16 @@ def to_ja(text: str, is_landmark: bool = False) -> str:
         return ""
     try:
         if is_landmark:
-            ja = t_mod.rule_translate_landmark(text)
+            ja = t_mod.rule_translate_landmark({"desc": text, "name": "", "category": ""})
         else:
             ja = t_mod.translate_classical_clauses(text)
         if not ja:
             ja = text
-        ja = e_mod.annotate_text(ja)
-        return ja
+        res = e_mod.annotate_text(ja)
+        return str(res[0] if isinstance(res, tuple) else res)
     except Exception:
-        return e_mod.annotate_text(text)
+        res = e_mod.annotate_text(text)
+        return str(res[0] if isinstance(res, tuple) else res)
 
 
 def load_vol_lines(vol_num: int) -> list[str]:

@@ -703,6 +703,61 @@ def main():
 
     print(f"Initial anchored prefectures: {len([p for p in prefs if p['name'] in known_coords])} / {len(prefs)}")
 
+    # Build name -> list of pref dicts for accurate disambiguation of duplicate names (霸州/保州/黎州/昌州/信州/環州/儀州)
+    prefs_by_name: dict[str, list[dict]] = {}
+    pref_by_id: dict[str, dict] = {}
+    pref_by_vol_name: dict[tuple[str, str], dict] = {}
+    for p in prefs:
+        prefs_by_name.setdefault(p["name"], []).append(p)
+        pref_by_id[p["id"]] = p
+        pref_by_vol_name[(p["vol"], p["name"])] = p
+
+    ALIAS_TO_ID = {
+        "東京": "卷001_開封府",
+        "開封府": "卷001_開封府",
+        "西京": "卷003_河南府",
+        "河南府": "卷003_河南府",
+        "洛京": "卷003_河南府",
+        "東都": "卷003_河南府",
+        "長安": "卷025_雍州",
+        "上都": "卷025_雍州",
+        "京兆府": "卷025_雍州",
+        "永興軍": "卷025_雍州",
+        "鳳翔": "卷030_鳳翔府",
+        "成都": "卷072_益州",
+        "江陵府": "卷146_荊州",
+        "安南府": "卷170_交州",
+    }
+
+    def resolve_target_id(source_p: dict, target_name: str, coord_lookup: dict[str, list[float]]) -> str | None:
+        if target_name in ALIAS_TO_ID and ALIAS_TO_ID[target_name] in pref_by_id:
+            return ALIAS_TO_ID[target_name]
+        # 嶺南道からの「儀州」は南儀州（卷163）を指す
+        if target_name == "儀州" and source_p.get("dao_id") == "lingnan" and "卷163_南儀州" in pref_by_id:
+            return "卷163_南儀州"
+        cands = prefs_by_name.get(target_name, [])
+        if not cands:
+            return None
+        if len(cands) == 1:
+            return cands[0]["id"]
+        c_u = coord_lookup.get(source_p["id"])
+        # Prefer same dao first if coord missing, otherwise nearest candidate coordinate
+        if c_u:
+            scored = []
+            for cp in cands:
+                c_v = coord_lookup.get(cp["id"])
+                if c_v:
+                    d_km = haversine_km(c_u, c_v)
+                    same_dao_bonus = -50.0 if cp["dao_id"] == source_p.get("dao_id") else 0.0
+                    scored.append((d_km + same_dao_bonus, cp["id"]))
+            if scored:
+                scored.sort(key=lambda x: x[0])
+                return scored[0][1]
+        for cp in cands:
+            if cp["dao_id"] == source_p.get("dao_id"):
+                return cp["id"]
+        return cands[0]["id"]
+
     # 2. Empirical Calibration of Song 'Li' (1里 = κ km geodesic) from known-to-known 治所間(pref_center / capital) edges ONLY
     G = nx.DiGraph()
     ratios = []
@@ -711,49 +766,64 @@ def main():
         etype = e.get("edge_type", "pref_center")
         if etype == "border_or_county":
             continue
-        G.add_edge(u, v, distance_li=li, azimuth=e["azimuth"], direction=e["direction"], edge_type=etype)
-        if u in known_coords and v in known_coords and 30 <= li <= 2500:
-            geo_km = haversine_km(known_coords[u], known_coords[v])
+        sp = pref_by_vol_name.get((e.get("vol", ""), u)) or (prefs_by_name.get(u, [None])[0])
+        if not sp:
+            continue
+        tid = resolve_target_id(sp, v, pref_coords_by_id)
+        if not tid:
+            continue
+        if sp["id"] == tid:
+            continue
+        G.add_edge(sp["id"], tid, distance_li=li, azimuth=e["azimuth"], direction=e["direction"], edge_type=etype)
+        if sp["id"] in pref_coords_by_id and tid in pref_coords_by_id and 30 <= li <= 2500:
+            geo_km = haversine_km(pref_coords_by_id[sp["id"]], pref_coords_by_id[tid])
             if 10.0 <= geo_km <= 1500.0:
                 ratio = geo_km / li
                 if 0.15 <= ratio <= 0.85:
                     ratios.append(ratio)
 
-    empirical_km_per_li = float(np.median(ratios)) if ratios else 0.3713
+    empirical_km_per_li = float(np.median(ratios)) if ratios else 0.3590
     calibrated_q25 = float(np.percentile(ratios, 25)) if ratios else 0.0
     calibrated_q75 = float(np.percentile(ratios, 75)) if ratios else 0.0
     print(f"Calibrated Song Li geodesic factor from {len(ratios)} pref-center/capital edges: 1 里 = {empirical_km_per_li:.4f} km (median, Q25={calibrated_q25:.4f}, Q75={calibrated_q75:.4f})")
 
-    # 3. NetworkX Spatial Graph Trilateration / Vector Least-Squares for Unanchored Prefectures
+    # 3. NetworkX Spatial Graph Trilateration / Vector Least-Squares (ID-resolved, outlier-filtered)
     trilaterated_coords: dict[str, list[float]] = {}
-    trilateration_residuals: dict[str, float] = {}
-
-    working_coords = {p["id"]: (pref_coords_by_id.get(p["id"]) or known_coords.get(p["name"])) for p in prefs if (p["id"] in pref_coords_by_id or p["name"] in known_coords)}
-    pref_by_name_default = dict(known_coords)
+    working_coords = dict(pref_coords_by_id)
 
     for iteration in range(6):
         newly_solved = 0
         for p in prefs:
             pid = p["id"]
-            u_name = p["name"]
             estimates = []
             weights = []
             bounds = DAO_BOUNDS.get(p.get("dao_id", ""))
 
-            # Outgoing edges: u -> v (use ONLY pref_center / capital edges to avoid border-distance contamination)
             for e in p["distances"]:
                 if e.get("edge_type") == "border_or_county":
                     continue
-                v = e["target"]
-                v_coord = pref_coords_by_id.get(v) or pref_by_name_default.get(v)
-                if v_coord and e["distance_li"] <= 3000:
-                    dist_km = e["distance_li"] * empirical_km_per_li
-                    rev_az = (e["azimuth"] + 180.0) % 360.0
-                    est = offset_coord(v_coord, rev_az, dist_km)
-                    if bounds is None or (bounds[0] - 2.5 <= est[0] <= bounds[1] + 2.5 and bounds[2] - 2.5 <= est[1] <= bounds[3] + 2.5):
-                        w = 1.0 / max(50.0, float(e["distance_li"]))
-                        estimates.append(est)
-                        weights.append(w)
+                if e["distance_li"] <= 0 or e["distance_li"] > 3000:
+                    continue
+                tid = resolve_target_id(p, e["target"], working_coords)
+                if not tid or tid == pid:
+                    continue
+                v_coord = working_coords.get(tid)
+                if not v_coord:
+                    continue
+                # Skip extreme typo/missing-digit outliers (e.g., 6 li for 84 km or 3030 li for 100 km)
+                if pid in pref_coords_by_id:
+                    gkm = haversine_km(pref_coords_by_id[pid], v_coord)
+                    if gkm > 15.0:
+                        r = gkm / e["distance_li"]
+                        if r < 0.12 or r > 1.0:
+                            continue
+                dist_km = e["distance_li"] * empirical_km_per_li
+                rev_az = (e["azimuth"] + 180.0) % 360.0
+                est = offset_coord(v_coord, rev_az, dist_km)
+                if bounds is None or (bounds[0] - 2.5 <= est[0] <= bounds[1] + 2.5 and bounds[2] - 2.5 <= est[1] <= bounds[3] + 2.5):
+                    w = 1.0 / max(50.0, float(e["distance_li"]))
+                    estimates.append(est)
+                    weights.append(w)
 
             if estimates:
                 w_arr = np.array(weights)
@@ -787,46 +857,79 @@ def main():
         p["coord"] = pref_coords_by_id.get(pid) or working_coords[pid]
         p["coord_source"] = anchor_source.get(pid) or anchor_source.get(p["name"], "CHGIS")
         if pid in trilaterated_coords:
+            p["trilaterated"] = True
             p["trilaterated_coord"] = trilaterated_coords[pid]
             p["trilateration_error_km"] = round(haversine_km(p["coord"], trilaterated_coords[pid]), 1)
         else:
+            p["trilaterated"] = False
             p["trilaterated_coord"] = p["coord"]
-            p["trilateration_error_km"] = 0.0
+            p["trilateration_error_km"] = None
 
     print(f"Final solved coordinates for prefectures: {len(prefs)} / {len(prefs)}")
 
-    # 4. Enrich Distance Network Edges with coordinates, geodesic km, and tortuosity ratio
-    pref_coord_map = {p["name"]: p["coord"] for p in prefs}
-    pref_coord_by_vol = {(p["vol"], p["name"]): p["coord"] for p in prefs}
+    # 4. Enrich Distance Network Edges with IDs, coordinates, geodesic km, tortuosity, and anomaly_note
+    final_coord_lookup = {p["id"]: p["coord"] for p in prefs}
     valid_edges = []
-    for e in dists:
-        u, v = e["source"], e["target"]
-        c_u = pref_coord_by_vol.get((e.get("vol", ""), u)) or pref_coord_map.get(u)
-        c_v = pref_coord_map.get(v)
-        if c_u and c_v:
-            if c_u == c_v:
-                continue
-            geo_km = round(haversine_km(c_u, c_v), 1)
-            expected_km = round(e["distance_li"] * empirical_km_per_li, 1)
-            tortuosity = round(expected_km / max(1.0, geo_km), 2)
-            e["source_coord"] = c_u
-            e["target_coord"] = c_v
-            e["geodesic_km"] = geo_km
-            e["expected_km"] = expected_km
-            e["tortuosity"] = tortuosity
-            if "edge_type" not in e:
-                e["edge_type"] = "pref_center"
-            valid_edges.append(e)
+    anomaly_count = 0
 
-    trilat_errs = [p["trilateration_error_km"] for p in prefs if p.get("trilateration_error_km", 0) > 0]
+    def _enrich_edge(e: dict, sp: dict | None):
+        nonlocal anomaly_count
+        if not sp:
+            return None
+        tid = resolve_target_id(sp, e["target"], final_coord_lookup)
+        if not tid or tid == sp["id"]:
+            return None
+        c_u = final_coord_lookup.get(sp["id"])
+        c_v = final_coord_lookup.get(tid)
+        if not c_u or not c_v or c_u == c_v:
+            return None
+        geo_km = round(haversine_km(c_u, c_v), 1)
+        expected_km = round(e["distance_li"] * empirical_km_per_li, 1)
+        tortuosity = round(expected_km / max(1.0, geo_km), 2)
+        e["source_id"] = sp["id"]
+        e["target_id"] = tid
+        e["source_coord"] = c_u
+        e["target_coord"] = c_v
+        e["geodesic_km"] = geo_km
+        e["expected_km"] = expected_km
+        e["tortuosity"] = tortuosity
+        if "edge_type" not in e:
+            e["edge_type"] = "pref_center"
+        ratio = geo_km / max(1.0, e["distance_li"])
+        if e["edge_type"] != "border_or_county" and geo_km > 15.0 and (ratio < 0.12 or ratio > 1.0):
+            e["anomaly_note"] = f"原典里数({e['distance_li']}里)と直線距離({geo_km}km)に大きな乖離（脱字・誤字または水路/山岳迂回の可能性、三辺測量除外）"
+            anomaly_count += 1
+        else:
+            e.pop("anomaly_note", None)
+        return e
+
+    for e in dists:
+        sp = pref_by_vol_name.get((e.get("vol", ""), e["source"])) or (prefs_by_name.get(e["source"], [None])[0])
+        res_e = _enrich_edge(e, sp)
+        if res_e is not None:
+            valid_edges.append(res_e)
+
+    # Also enrich each prefecture's embedded distances with target_id/source_id/geodesic_km/anomaly_note
+    for p in prefs:
+        for e in p.get("distances", []):
+            _enrich_edge(e, p)
+
+    trilat_errs = [p["trilateration_error_km"] for p in prefs if p.get("trilaterated") and p.get("trilateration_error_km") is not None]
     trilat_median = round(float(np.median(trilat_errs)), 1) if trilat_errs else 0.0
     trilat_mean = round(float(np.mean(trilat_errs)), 1) if trilat_errs else 0.0
     pref_center_edges = [e for e in valid_edges if e.get("edge_type") in ("pref_center", "capital")]
     border_edges = [e for e in valid_edges if e.get("edge_type") == "border_or_county"]
-    print(f"Georeferenced 四至八到 network edges: {len(valid_edges)} (pref_center/capital={len(pref_center_edges)}, border={len(border_edges)}) / {len(dists)}")
-    print(f"Trilateration error ({len(trilat_errs)} prefs): median={trilat_median} km, mean={trilat_mean} km")
+    print(f"Georeferenced 四至八到 network edges: {len(valid_edges)} (pref_center/capital={len(pref_center_edges)}, border={len(border_edges)}, anomalies_flagged={anomaly_count}) / {len(dists)}")
+    print(f"Trilateration error ({len(trilat_errs)} prefs, {len(prefs)-len(trilat_errs)} excluded): median={trilat_median} km, mean={trilat_mean} km")
 
-    # 5. Georeference 1,150 Counties (所属縣)
+    # Save enriched distances back so distances.json also contains source_id/target_id
+    (DATA_DIR / "taiping_huanyuji_distances.json").write_text(
+        json.dumps(dists, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+    # 5. Georeference Counties (所属縣)
+    pref_coord_by_vol = {(p["vol"], p["name"]): p["coord"] for p in prefs}
+    pref_coord_map = {p["name"]: p["coord"] for p in prefs}
     county_coords_map: dict[tuple[str, str], list[float]] = {}
     for c in counties:
         pname = c["prefecture"]
@@ -918,6 +1021,8 @@ def main():
                 rad = 120.0 + (int(hashlib.md5(sname.encode("utf-8")).hexdigest()[:4], 16) % 350)
                 s["coord"] = offset_coord(base, ang, rad)
                 s["coord_source"] = "四裔方位推計"
+        if s.get("coord_source") in ("歴史領域推計", "四裔方位推計") and not s.get("coord_note"):
+            s["coord_note"] = "比定・座標は推定／模式配置"
 
     # 8. Polygon Boundary Construction (Shapely Clipped Voronoi + s_beisong_b0 Polygons)
     print("Constructing Prefecture and Thirteen Dao polygons with Shapely...")
@@ -1048,12 +1153,16 @@ def main():
                 "type": "Feature",
                 "properties": {
                     "source": e["source"],
+                    "source_id": e.get("source_id", ""),
                     "target": e["target"],
+                    "target_id": e.get("target_id", ""),
+                    "edge_type": e.get("edge_type", "pref_center"),
                     "direction": e["direction"],
                     "distance_li": e["distance_li"],
                     "geodesic_km": e["geodesic_km"],
                     "expected_km": e["expected_km"],
                     "tortuosity": e["tortuosity"],
+                    "anomaly_note": e.get("anomaly_note", ""),
                     "dao": e["dao"],
                     "vol": e["vol"],
                 },
@@ -1143,8 +1252,9 @@ def main():
             "non_song_control": p.get("non_song_control"),
             "coord": p["coord"],
             "coord_source": p.get("coord_source", ""),
+            "trilaterated": bool(p.get("trilaterated", False)),
             "trilaterated_coord": p.get("trilaterated_coord"),
-            "trilateration_error_km": p.get("trilateration_error_km", 0),
+            "trilateration_error_km": p.get("trilateration_error_km"),
             "rings": p.get("rings", []),
         })
         texts_prefs[pid] = {
@@ -1195,6 +1305,7 @@ def main():
             lm.get("distance_li") or 0,
             round(xy[0], 4),
             round(xy[1], 4),
+            lm.get("coord_source") or "",
         ])
         texts_landmarks.append([
             (lm.get("desc") or "")[:180],

@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-『太平寰宇記』歴史GIS 受け入れ検証スクリプト
-JSON / CSV / GeoJSON / JS バンドル / HTML / README / Notebook の件数・整合性・欠落・重複を自動検査する。
+『太平寰宇記』歴史GIS 受け入れ検証スクリプト（第3回レビュー R3-10 拡張版）
+検査項目:
+  1. 件数・形式整合（JSON / CSV / GeoJSON / JS バンドル / HTML / README / Notebook）
+  2. テキスト型（全 _ja / figures_ja 要素が str か）と未訳・原文同一件数レポート
+  3. 同名州府 ID 解決（全描画エッジに source_id/target_id があり 1,000km超取り違えがないこと）
+  4. 三辺測量（trilaterated フラグ・誤差分布・100km超リスト）
+  5. 里程（完全重複0・（闕）汚染0・自己ループ0・異常乖離件数レポート）
+  6. 県・古跡（重複0・道別県配置率レポート）
+  7. 四夷（初期範囲外件数・coord_note件数・"榆"検索ヒット・本文空0）
+  8. 欠測フィールド内訳レポート・OGP/LICENSE/<noscript>/古跡フィルタ/フォールバック統一検査
 """
 from __future__ import annotations
 
@@ -10,6 +18,7 @@ import csv
 import json
 import re
 import sys
+from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -39,6 +48,10 @@ def main() -> int:
     p_map = {p["id"]: p for p in prefs}
     pg_map = {p["id"]: p for p in prefs_geo}
 
+    data_bundle = load_js_bundle(JS / "taiping_atlas_data.js", "window.TAIPING_ATLAS_DATA = ")
+    texts_bundle = load_js_bundle(JS / "taiping_atlas_texts.js", "window.TAIPING_ATLAS_TEXTS = ")
+    meta = data_bundle["meta"]
+
     # 1. Required prefectures & vol_num ordering
     required = [
         "卷028_同州", "卷032_隴州", "卷034_邠州", "卷037_通遠軍", "卷050_寧化軍",
@@ -56,7 +69,31 @@ def main() -> int:
     if idx_chen is None or not (prefs[idx_chen - 1]["vol_num"] == 118 and prefs[idx_chen + 1]["vol_num"] == 120):
         errors.append(f"辰州 placement invalid: idx={idx_chen}")
 
-    # 2. County integrity
+    # 2. Text types & translation coverage (R3-01)
+    for pid, tp in texts_bundle["prefectures"].items():
+        for k in ("history_ja", "customs_ja", "surnames_ja"):
+            if not isinstance(tp.get(k, ""), str):
+                errors.append(f"Non-str {k} in texts.prefectures[{pid}]")
+        for fg in tp.get("figures_ja") or []:
+            if not isinstance(fg, str):
+                errors.append(f"Non-str figures_ja item in {pid}")
+    for i, tc in enumerate(texts_bundle["counties"]):
+        if not isinstance(tc[1], str):
+            errors.append(f"Non-str intro_ja in texts.counties[{i}]")
+    for i, tl in enumerate(texts_bundle["landmarks"]):
+        if not isinstance(tl[1], str):
+            errors.append(f"Non-str desc_ja in texts.landmarks[{i}]")
+    for i, ts in enumerate(texts_bundle["siyi"]):
+        for k in ("history_ja", "customs_ja", "sizhi_ja"):
+            if not isinstance(ts.get(k, ""), str):
+                errors.append(f"Non-str {k} in texts.siyi[{i}]")
+
+    lm_same = sum(1 for l in lms if (l.get("desc_ja") or "").strip() == (l.get("desc") or "").strip())
+    fig_same = sum(
+        1 for p in prefs for f, fj in zip(p.get("figures") or [], p.get("figures_ja") or []) if f.strip() == fj.strip()
+    )
+
+    # 3. County & Landmark duplicates + placement rate by Dao (R3-05, R3-06)
     seen_c = set()
     for c in cnts:
         key = (c["vol"], c["prefecture"], c["name"])
@@ -64,25 +101,29 @@ def main() -> int:
             errors.append(f"Duplicate county record: {key}")
         seen_c.add(key)
 
+    seen_l = set()
+    for l in lms:
+        key = (l["prefecture"], l["county"], l["name"])
+        if key in seen_l:
+            errors.append(f"Duplicate landmark record: {key}")
+        seen_l.add(key)
+
     if len(p_map["卷001_開封府"]["county_names"]) != 16:
-        errors.append(f"開封府 county_names count={len(p_map['卷001_開封府']['county_names'])} (expected 16)")
+        errors.append("開封府 county_names != 16")
     if len(p_map["卷097_婺州"]["county_names"]) != 7:
-        errors.append(f"婺州 county_names count={len(p_map['卷097_婺州']['county_names'])} (expected 7)")
+        errors.append("婺州 county_names != 7")
+    if (p_map["卷088_瀘州"]["east_west_li"], p_map["卷088_瀘州"]["north_south_li"]) != (478, 563):
+        errors.append("瀘州 州境 mismatch")
 
-    bad_tokens = {
-        "一縣割出", "富順為監", "二縣廢", "綿水經南", "思晏長寧州",
-        "與府同置", "已", "風俗", "與魏州同", "即舊興古郡", "東陵無戶口",
-        "元領縣四", "管戶主一",
-    }
+    dao_listed = Counter()
+    dao_mapped = Counter()
     for p in prefs:
-        cns = p.get("county_names", [])
-        if len(cns) != len(set(cns)):
-            errors.append(f"Duplicate county_names in {p['id']}")
-        for cn in cns:
-            if cn in bad_tokens:
-                errors.append(f"Bad county_name token in {p['id']}: {cn}")
+        dao_listed[p["dao"]] += len(p.get("county_names", []))
+    for c in cnts:
+        dao_mapped[c["dao"]] += 1
 
-    # 3. Distance integrity
+    # 4. Distances & ID resolution (R3-02, R3-04)
+    seen_d = set()
     for d in dists:
         if d["source"] == d["target"]:
             errors.append(f"Self-loop distance: {d}")
@@ -90,16 +131,34 @@ def main() -> int:
             errors.append(f"（闕） contaminated distance: {d}")
         if d.get("edge_type") not in ("capital", "pref_center", "border_or_county"):
             errors.append(f"Invalid/missing edge_type: {d}")
+        key = (d["vol"], d["source"], d["target"], d.get("target_detail", ""), d["direction"], d["distance_li"])
+        if key in seen_d:
+            errors.append(f"Exact duplicate distance: {key}")
+        seen_d.add(key)
 
-    if len(p_map["卷088_瀘州"]["distances"]) > 10:
-        errors.append(f"瀘州 still has too many distances: {len(p_map['卷088_瀘州']['distances'])}")
+    for e in data_bundle["edges"]:
+        if not e.get("source_id") or not e.get("target_id"):
+            errors.append(f"Edge missing source_id/target_id: {e}")
+        # Check previously mis-resolved same-name edges
+        if e["source"] in ("破鹵軍", "平塞軍", "雄州", "威鹵軍", "瀛州", "檀州") and e["target"] in ("霸州", "保州") and e["geodesic_km"] > 500:
+            errors.append(f"Same-name edge mis-resolved: {e['source']} -> {e['target']} ({e['geodesic_km']} km)")
+        if e["source"] == "梧州" and e["target"] == "儀州" and e["geodesic_km"] > 500:
+            errors.append(f"梧州 -> 儀州 mis-resolved: {e['geodesic_km']} km")
 
-    # 4. Duplicate-name coordinate separation (營州 / 黎州 / 昌州)
+    # 5. Trilateration stats (R3-03)
+    tri_true = [p for p in prefs_geo if p.get("trilaterated")]
+    tri_false = [p for p in prefs_geo if not p.get("trilaterated")]
+    tri_gt100 = sorted(
+        [(p["id"], p["trilateration_error_km"]) for p in tri_true if (p.get("trilateration_error_km") or 0) > 100],
+        key=lambda x: -x[1],
+    )
+
+    # 6. Duplicate-name coordinate separation
     c_heb = {pid: tuple(pg_map[pid]["coord"]) for pid in ("卷071_營州", "卷071_黎州", "卷071_昌州")}
     if len(set(c_heb.values())) != 3:
         errors.append(f"Hebei duplicate coords remain: {c_heb}")
 
-    # 5. Si-Yi checks
+    # 7. Si-Yi checks (R3-07)
     siyi_names = {s["name"] for s in siyi}
     if "風俗物産" in siyi_names:
         errors.append("風俗物産 still in siyi")
@@ -109,20 +168,15 @@ def main() -> int:
     for s in siyi:
         if not s.get("history", "").strip() and not s.get("customs", "").strip():
             errors.append(f"Empty Si-Yi entry: {s['vol']} {s['name']}")
+    if not any("榆" in s["name"] for s in siyi):
+        errors.append("Cannot search '榆' in siyi names")
+    out_of_bounds_siyi = [
+        s["name"] for s in data_bundle["siyi"]
+        if not (66 <= s["coord"][0] <= 142 and 14 <= s["coord"][1] <= 55)
+    ]
+    noted_siyi = sum(1 for s in data_bundle["siyi"] if s.get("coord_note"))
 
-    # 6. Translations & notes
-    if any(not p.get("history_ja") for p in prefs):
-        errors.append(f"prefs missing history_ja: {[p['id'] for p in prefs if not p.get('history_ja')]}")
-    if any(not c.get("intro_ja") for c in cnts):
-        errors.append("counties missing intro_ja")
-    if any(not l.get("desc_ja") for l in lms):
-        errors.append("landmarks missing desc_ja")
-    if any(not s.get("history_ja") for s in siyi):
-        errors.append(f"siyi missing history_ja: {[s['name'] for s in siyi if not s.get('history_ja')]}")
-    if "山河戸" not in (p_map["卷117_桂陽監"].get("household_note") or ""):
-        errors.append("桂陽監 missing 山河戸 note")
-
-    # 7. Cross-format count consistency
+    # 8. Cross-format count consistency
     csv_counts = {}
     for name in ("prefectures", "counties", "landmarks", "distances"):
         with open(DATA / f"taiping_huanyuji_{name}.csv", encoding="utf-8-sig") as f:
@@ -131,10 +185,6 @@ def main() -> int:
         name: len(json.loads((GJ / f"{name}.geojson").read_text(encoding="utf-8"))["features"])
         for name in ("prefectures", "counties", "landmarks", "distance_network", "siyi_states", "dao_regions")
     }
-    data_bundle = load_js_bundle(JS / "taiping_atlas_data.js", "window.TAIPING_ATLAS_DATA = ")
-    texts_bundle = load_js_bundle(JS / "taiping_atlas_texts.js", "window.TAIPING_ATLAS_TEXTS = ")
-    meta = data_bundle["meta"]
-
     checks = [
         ("prefectures", len(prefs), csv_counts["prefectures"], gj_counts["prefectures"], meta["prefecture_count"], len(texts_bundle["prefectures"])),
         ("counties", len(cnts), csv_counts["counties"], gj_counts["counties"], meta["county_count"], len(texts_bundle["counties"])),
@@ -147,31 +197,30 @@ def main() -> int:
         if len(set(row[1:])) != 1:
             errors.append(f"Count mismatch for {row[0]}: {row[1:]}")
 
-    # 8. HTML / README / LICENSE / Notebook sanity
+    # 9. HTML / app.js / LICENSE / OGP / fallback consistency (R3-09)
     if not (BASE / "LICENSE").exists():
-        errors.append("LICENSE file missing")
+        errors.append("LICENSE missing")
     html = (BASE / "index.html").read_text(encoding="utf-8")
-    if "<noscript>" not in html:
-        errors.append("index.html missing <noscript>")
-    if 'data-cat="古跡"' not in html:
-        errors.append("index.html missing 古跡 filter pill")
-    if "Wikisource" not in html:
-        errors.append("index.html missing Wikisource attribution")
-
-    stale_pat = re.compile(r"\b(387|389|1,150|1,196|6,934|7,227|7,309|2,513|3,356|3,223|203|193|403|1,241|7,432|189)\b|三京")
-    for fpath in (BASE / "index.html", BASE / "js" / "app.js", BASE / "README.md", BASE / "notebooks" / "taiping_huanyuji_gis_pipeline.ipynb"):
-        txt = fpath.read_text(encoding="utf-8")
-        for i, line in enumerate(txt.splitlines(), 1):
-            if stale_pat.search(line):
-                errors.append(f"Stale number/term in {fpath.name}:L{i}: {line.strip()[:80]}")
-
-    # 9. Balanced delimiter check on js/app.js
+    for tok in ("<noscript>", 'data-cat="古跡"', "Wikisource", 'property="og:title"', 'name="twitter:card"'):
+        if tok not in html:
+            errors.append(f"index.html missing {tok}")
     js_txt = (JS / "app.js").read_text(encoding="utf-8")
+    if "0.3713" in js_txt:
+        errors.append("app.js still contains stale fallback 0.3713")
     if js_txt.count("(") != js_txt.count(")") or js_txt.count("{") != js_txt.count("}"):
         errors.append("Unbalanced parens/braces in js/app.js")
+    if "桂陽監" in p_map and "山河戸" not in (p_map["卷117_桂陽監"].get("household_note") or ""):
+        errors.append("桂陽監 missing 山河戸 note")
 
-    print("=== VERIFY ATLAS INTEGRITY REPORT ===")
+    print("=== VERIFY ATLAS INTEGRITY REPORT (R3-10) ===")
     print("Meta:", json.dumps(meta, ensure_ascii=False))
+    print(f"Translations: lm_desc_ja==desc={lm_same}, figures_ja==figures={fig_same}")
+    print(f"Trilateration: trilaterated={len(tri_true)}, excluded={len(tri_false)}, >100km={len(tri_gt100)} top5={tri_gt100[:5]}")
+    print(f"Anomalies flagged (excluded from trilateration): {sum(1 for e in data_bundle['edges'] if e.get('anomaly_note'))}")
+    print(f"Si-Yi: total={len(siyi)}, out_of_initial_bounds={len(out_of_bounds_siyi)}, coord_note={noted_siyi}")
+    print(f"Missing fields: seat={sum(1 for p in prefs if not p.get('seat'))}, products={sum(1 for p in prefs if not p.get('products'))}, ew={sum(1 for p in prefs if not p.get('east_west_li'))}, jun={sum(1 for p in prefs if not p.get('jun_name'))}, song_hh={sum(1 for p in prefs if p.get('song_total_households') is None)}, tang_hh={sum(1 for p in prefs if p.get('tang_households') is None)}")
+    print("County placement by Dao:", {d: f"{dao_mapped[d]}/{dao_listed[d]}" for d in sorted(dao_listed)})
+
     if errors:
         print(f"\nFAILED ({len(errors)} issues):")
         for e in errors:

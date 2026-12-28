@@ -203,7 +203,7 @@
         e._y1 = y1;
         e._x2 = x2;
         e._y2 = y2;
-        const pid = resolvePrefId(e.vol, e.source);
+        const pid = e.source_id || resolvePrefId(e.vol, e.source);
         if (pid && this.edgesBySource.has(pid)) {
           this.edgesBySource.get(pid).push(e);
         }
@@ -235,6 +235,7 @@
             dir: lm[6],
             li: lm[7],
             xy: [lm[8], lm[9]],
+            cs: lm[10] || '',
             desc: '',
             desc_ja: '',
             cit: [],
@@ -272,7 +273,7 @@
       if (this._loadingTextsScript) return;
       this._loadingTextsScript = true;
       const s = document.createElement('script');
-      s.src = 'js/taiping_atlas_texts.js?v=20261228b';
+      s.src = 'js/taiping_atlas_texts.js?v=20261228c';
       s.async = true;
       document.body.appendChild(s);
     }
@@ -854,7 +855,7 @@
       const nPrefEdge = fmtNum(m.pref_center_edge_count ?? this.data.edges.length);
       const nDistTot = fmtNum(m.total_distance_records ?? this.data.edges.length);
       const nSiyi = fmtNum(m.siyi_count ?? this.data.siyi.length);
-      const kmPerLi = Number(m.calibrated_km_per_li || 0.359);
+      const kmPerLi = Number(m.calibrated_km_per_li || 0.362);
       const calN = fmtNum(m.calibration_edge_count || 0);
       const q25 = m.calibrated_q25 != null ? Number(m.calibrated_q25).toFixed(3) : '—';
       const q75 = m.calibrated_q75 != null ? Number(m.calibrated_q75).toFixed(3) : '—';
@@ -909,7 +910,7 @@
       const visualBoost = k > 1.0 ? Math.min(1.65, Math.pow(k, 0.24)) : 1.0;
       const invK = visualBoost / Math.max(1.0, k);
       this.svg.style.setProperty('--inv-k', invK.toFixed(5));
-      const kmPerLi = Number((this.data.meta && this.data.meta.calibrated_km_per_li) || 0.3713);
+      const kmPerLi = Number((this.data.meta && this.data.meta.calibrated_km_per_li) || 0.362);
       const rawKm = 500 / k;
       const kmPerScreen = rawKm >= 10 ? Math.round(rawKm) : Number(rawKm.toFixed(1));
       const liPerScreen = Math.round(rawKm / kmPerLi);
@@ -961,7 +962,7 @@
         lblDao.textContent = d ? d.name : daoId;
         if (fly && d) {
           if (daoId === 'siyi') {
-            this.camera = { x: 0, y: 0, k: 1.0 };
+            this.camera = { x: 140, y: 105, k: 0.72 };
             this._applyCamera();
           } else if (d.anchor) {
             this.flyToGeo(d.anchor[0], d.anchor[1], 2.5);
@@ -1049,7 +1050,7 @@
         const isNetMode = this.displayMode === 'network';
         for (const e of this.data.edges) {
           if (this.activeDaoId !== 'ALL') {
-            const sp = this.prefByName.get(e.source);
+            const sp = (e.source_id && this.prefById.get(e.source_id)) || this.prefByName.get(e.source);
             if (!sp || sp.dao_id !== this.activeDaoId) continue;
           }
           if (e.edge_type === 'border_or_county') continue;
@@ -1475,7 +1476,8 @@
           <button class="siyi-sub-btn ${currentSub === 'siyi_nanman' ? 'is-active' : ''}" data-siyi-sub="siyi_nanman" style="--tint:#c04829">南蠻 (${subCounts.siyi_nanman})</button>
           <button class="siyi-sub-btn ${currentSub === 'siyi_xirong' ? 'is-active' : ''}" data-siyi-sub="siyi_xirong" style="--tint:#d97706">西戎 (${subCounts.siyi_xirong})</button>
           <button class="siyi-sub-btn ${currentSub === 'siyi_beidi' ? 'is-active' : ''}" data-siyi-sub="siyi_beidi" style="--tint:#4a5568">北狄 (${subCounts.siyi_beidi})</button>
-        </div>`;
+        </div>
+        <div style="font-size:10.5px;color:var(--text-muted);margin-top:6px;line-height:1.45;">※長安里程記載は26件のみ。南海・極西等の遠隔諸国は一覧クリックまたは縮小表示（最小55%）で閲覧可能。</div>`;
 
         statsEl.querySelectorAll('.siyi-filter-bar button').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -1523,11 +1525,12 @@
       const mappedCntyCount = prefs.reduce((s, p) => s + (this.countiesByPref.get(p.id) || []).length, 0);
       const lmCount = prefs.reduce((s, p) => s + (this.landmarksByPref.get(p.id) || []).length, 0);
 
+      const cntyPct = listedCntyCount > 0 ? Math.round((mappedCntyCount / listedCntyCount) * 100) : 0;
       statsEl.innerHTML = `<div class="stat-grid-box">
         <div class="stat-card">
-          <div class="stat-lbl">管轄州府軍監 / 所属県</div>
+          <div class="stat-lbl">管轄州府軍監 / 所属県（配置率）</div>
           <div class="stat-val">${prefs.length} 州府 / ${fmtNum(mappedCntyCount)} 県</div>
-          <div class="stat-sub" title="左は独立立項・座標配置済の県数、括弧内は各州本文記載の領県・羈縻県の延べ数">本文延べ${fmtNum(listedCntyCount)}県 · 古跡${fmtNum(lmCount)}</div>
+          <div class="stat-sub" title="左は独立立項・座標配置済の県数。羈縻県の多い道ほど配置率が低くなる">本文延べ${fmtNum(listedCntyCount)}県中 ${cntyPct}%配置 · 古跡${fmtNum(lmCount)}</div>
         </div>
         <div class="stat-card">
           <div class="stat-lbl">皇朝（北宋）収録戸数（欠測除く）</div>
@@ -1576,7 +1579,7 @@
       this.genCard.classList.remove('is-hidden');
       this.genKicker.textContent = `${pref.dao} · ${pref.vol} · 州府軍監考証`;
       this.genHeading.textContent = `${pref.name}${pref.jun_name ? `（${pref.jun_name}）` : ''}`;
-      this.genSub.textContent = `治所: ${pref.seat || '郭下'}県 ｜ 州境: 東西${pref.east_west_li || '—'}里・南北${pref.north_south_li || '—'}里 ｜ 基準座標: [${pref.coord[0]}, ${pref.coord[1]}] (${pref.coord_source})`;
+      this.genSub.textContent = `治所: ${pref.seat ? escHtml(pref.seat) + (pref.seat.endsWith('鎮') || pref.seat.endsWith('監') ? '' : '県') : '原書記載なし'} ｜ 州境: 東西${pref.east_west_li || '—'}里・南北${pref.north_south_li || '—'}里 ｜ 基準座標: [${pref.coord[0]}, ${pref.coord[1]}] (${pref.coord_source})`;
 
       if (fly) {
         this.flyToGeo(pref.coord[0], pref.coord[1], Math.max(this.camera.k, 5.5));
@@ -1646,11 +1649,18 @@
       </div>`;
 
       // 2. Trilateration verification
-      html += `<div style="font-size:11.5px;background:rgba(46,95,133,0.08);border:1px solid rgba(46,95,133,0.22);border-radius:7px;padding:6px 9px;margin:6px 0;">
-        <strong>NetworkX 四至八到・三辺測量検証:</strong>
-        推計座標 [${pref.trilaterated_coord[0]}, ${pref.trilaterated_coord[1]}]
-        （CHGIS基準点との偏差: <strong>${pref.trilateration_error_km} km</strong>）
-      </div>`;
+      if (pref.trilaterated && pref.trilateration_error_km != null) {
+        html += `<div style="font-size:11.5px;background:rgba(46,95,133,0.08);border:1px solid rgba(46,95,133,0.22);border-radius:7px;padding:6px 9px;margin:6px 0;">
+          <strong>NetworkX 四至八到・三辺測量検証:</strong>
+          推計座標 [${pref.trilaterated_coord[0]}, ${pref.trilaterated_coord[1]}]
+          （CHGIS基準点との偏差: <strong>${pref.trilateration_error_km} km</strong>）
+        </div>`;
+      } else {
+        html += `<div style="font-size:11.5px;background:rgba(120,108,92,0.08);border:1px solid rgba(120,108,92,0.22);border-radius:7px;padding:6px 9px;margin:6px 0;">
+          <strong>NetworkX 四至八到・三辺測量検証:</strong>
+          三辺測量対象外（有効な治所間里程不足のため基準座標を採用）
+        </div>`;
+      }
 
       // 3. History Japanese translation
       const histJa = pref.history_ja || pref.history || (this.textsLoaded ? '' : '解説データを読み込み中…');
@@ -1685,8 +1695,9 @@
         html += `<div style="max-height:130px;overflow-y:auto;border:1px solid rgba(43,38,34,0.1);border-radius:7px;padding:4px;background:rgba(255,255,255,0.5);">`;
         for (const d of pref.distances) {
           const geoKm = d.geodesic_km ? `（直線 ${d.geodesic_km} km）` : '';
-          html += `<div class="sizhi-row" data-target="${escHtml(d.target)}">
-            <span><strong>${escHtml(d.direction)}</strong>：<strong>${escHtml(d.target_detail)}</strong>に至る</span>
+          const anomBadge = d.anomaly_note ? ` <span style="font-size:9.5px;color:#8c4800;background:rgba(217,119,6,0.12);padding:0 3px;border-radius:3px;" title="${escHtml(d.anomaly_note)}">校注</span>` : '';
+          html += `<div class="sizhi-row" data-target="${escHtml(d.target)}" data-target-id="${escHtml(d.target_id || '')}">
+            <span><strong>${escHtml(d.direction)}</strong>：<strong>${escHtml(d.target_detail)}</strong>に至る${anomBadge}</span>
             <span style="color:var(--vermilion);font-weight:600;">${fmtNum(d.distance_li)} 里 <span style="font-size:10.5px;color:var(--text-muted);font-weight:400;">${geoKm}</span></span>
           </div>`;
         }
@@ -1738,7 +1749,8 @@
       // Bind interactive jumps inside card
       this.genBody.querySelectorAll('.sizhi-row').forEach((row) => {
         row.addEventListener('click', () => {
-          const t = this.prefByName.get(row.dataset.target);
+          const tid = row.dataset.targetId;
+          const t = (tid && this.prefById.get(tid)) || this.prefByName.get(row.dataset.target);
           if (t) this.openPrefectureDetail(t, true);
         });
       });
@@ -1796,7 +1808,7 @@
           ${lmDescJa ? `<div style="color:var(--text-secondary);margin-top:2px;line-height:1.55;">${escHtml(lmDescJa)}</div>` : ''}
         </div>`;
       }
-      const parentPref = this.prefByName.get(county.prefecture);
+      const parentPref = (county._prefId && this.prefById.get(county._prefId)) || this.prefByName.get(county.prefecture);
       if (parentPref) {
         html += `<button type="button" class="action-btn subtle" id="btn-back-pref" style="margin-top:10px;width:100%;">← ${escHtml(parentPref.name)}の州府詳細へ戻る</button>`;
       }
@@ -1814,7 +1826,7 @@
       this.genCard.classList.remove('is-hidden');
       this.genKicker.textContent = `${lm.d} · ${lm.p}${lm.cnty} · 【${lm.c}】考証`;
       this.genHeading.textContent = lm.n;
-      this.genSub.textContent = `所属: ${lm.p} ${lm.cnty}（${lm.v}） ｜ 位置: ${lm.dir ? `県の${lm.dir}${lm.li}里` : '県域内'} ｜ 推計座標: [${lm.xy[0]}, ${lm.xy[1]}]`;
+      this.genSub.textContent = `所属: ${lm.p} ${lm.cnty}（${lm.v}） ｜ 位置: ${lm.dir ? `県の${lm.dir}${lm.li}里` : '県域内'} ｜ 座標: [${lm.xy[0]}, ${lm.xy[1]}] (${lm.cs || '推計配置'})`;
       if (fly) {
         this.flyToGeo(lm.xy[0], lm.xy[1], Math.max(this.camera.k, 24.0));
       }
@@ -1833,7 +1845,7 @@
             : ''
         }
       </div>`;
-      const parentPref = this.prefByName.get(lm.p);
+      const parentPref = (lm._prefId && this.prefById.get(lm._prefId)) || this.prefByName.get(lm.p);
       if (parentPref) {
         html += `<button type="button" class="action-btn subtle" id="btn-lm-to-pref" style="margin-top:8px;width:100%;">← ${escHtml(parentPref.name)}（${escHtml(lm.cnty)}）の詳細を開く</button>`;
       }
@@ -1991,7 +2003,7 @@
       const nPref = fmtNum(m.prefecture_count ?? this.data.prefectures.length);
       const nCnty = fmtNum(m.county_count ?? this.data.counties.length);
       const nLm = fmtNum(m.landmark_count ?? this.data.landmarks.length);
-      const kmPerLi = Number(m.calibrated_km_per_li || 0.3713).toFixed(3);
+      const kmPerLi = Number(m.calibrated_km_per_li || 0.362).toFixed(3);
       if (this.displayMode === 'network') {
         box.innerHTML = `<div style="font-size:11.5px;padding:6px 10px;background:rgba(251,248,241,0.92);border-radius:8px;border:1px solid rgba(43,38,34,0.15);">
           <strong>四至八到・治所間里程網凡例（実測中央値 1宋里≈${kmPerLi}km・道路屈曲込）</strong><br/>

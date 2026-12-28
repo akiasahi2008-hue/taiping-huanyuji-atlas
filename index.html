@@ -4,14 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>太平寰宇記 · 北宋太宗朝天下輿図（全二百巻空間解析・十三道州県・四至八到里程網・山川古跡GIS）</title>
-  <meta name="description" content="北宋・楽史撰『太平寰宇記』全二百巻を固有表現抽出（NER）・四至八到ネットワーク三辺測量（NetworkX/Shapely）・CHGIS突合により空間構造化したインタラクティブ歴史地理情報システム（GIS）。十三道・404州府軍監・1,240県（本文延べ1,768県）・7,427山川古跡・治所間1,359本（全描画1,828本／原文3,470件）・192四夷諸国・唐宋戸口統計を収録。" />
+  <meta name="description" content="北宋・楽史撰『太平寰宇記』全二百巻を固有表現抽出（NER）・四至八到ネットワーク三辺測量（NetworkX/Shapely）・CHGIS突合により空間構造化したインタラクティブ歴史地理情報システム（GIS）。十三道・404州府軍監・1,240県（本文延べ1,768県）・7,387山川古跡・治所間2,257本（全描画2,773本／原文3,468件）・192四夷諸国・唐宋戸口統計を収録。" />
+  <meta property="og:title" content="太平寰宇記 · 北宋太宗朝天下輿図（歴史GIS）" />
+  <meta property="og:description" content="北宋・楽史撰『太平寰宇記』全二百巻を空間構造化したインタラクティブ歴史GIS。十三道・404州府軍監・1,240県・7,387山川古跡・192四夷諸国を収録。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aki-asahi.com/hobby/史書/太平寰宇記/index.html" />
+  <meta property="og:site_name" content="太平寰宇記 歴史GIS" />
+  <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#f3eee4" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="太平寰宇記 · 北宋太宗朝天下輿図" />
+  <meta property="og:description" content="北宋・楽史『太平寰宇記』全二百巻を空間構造化した歴史GIS。十三道・404州府軍監・1,240県（本文延べ1,768県）・7,427山川古跡・192四夷諸国・四至八到里程網を収録。" />
+  <meta property="og:url" content="https://aki-asahi.com/hobby/史書/太平寰宇記/index.html" />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261228b" />
+  <link rel="stylesheet" href="css/style.css?v=20261228c" />
   <style>
     .back-to-portal-btn {
       display: inline-flex;
@@ -483,9 +494,9 @@
       <div class="control-strip" role="toolbar" aria-label="解析モードとレイヤー切替">
         <div class="mode-switch-group" role="group" aria-label="解析表示モード">
           <button type="button" class="mode-switch-btn is-active" data-mode="polity" title="十三道・州府軍監・県・山川古跡の標準歴史輿図モード">輿図政区</button>
-          <button type="button" class="mode-switch-btn" data-mode="network" title="『四至八到』治所間里程網（治所間1,359本／全描画1,828本／原文抽出3,470件）と三辺測量誤差の可視化">四至八到網</button>
+          <button type="button" class="mode-switch-btn" data-mode="network" title="『四至八到』治所間里程網（治所間2,257本／全描画2,773本／原文抽出3,468件）と三辺測量誤差の可視化">四至八到網</button>
           <button type="button" class="mode-switch-btn" data-mode="household" title="唐開元戸数と北宋・皇朝戸数（主戸・客戸）の人口動態比較バブル">唐宋戸口比較</button>
-          <button type="button" class="mode-switch-btn" data-mode="landmarks" title="固有表現抽出（NER）で抽出した7,427件の山川・故城・陵墓・祠廟・古跡マップ">山川・名勝古跡</button>
+          <button type="button" class="mode-switch-btn" data-mode="landmarks" title="固有表現抽出（NER）で抽出した7,387件の山川・故城・陵墓・祠廟・古跡マップ">山川・名勝古跡</button>
         </div>
 
         <span class="toolbar-divider" aria-hidden="true"></span>
@@ -525,7 +536,7 @@
             <label class="layer-chip"><input type="checkbox" id="chk-settlements" checked /><span>州府治所名</span></label>
             <label class="layer-chip"><input type="checkbox" id="chk-network" /><span>四至八到里程網</span></label>
             <label class="layer-chip"><input type="checkbox" id="chk-counties" /><span>所属県・配置済 (1,240)</span></label>
-            <label class="layer-chip"><input type="checkbox" id="chk-landmarks" /><span>山川古跡 (7,427)</span></label>
+            <label class="layer-chip"><input type="checkbox" id="chk-landmarks" /><span>山川古跡 (7,387)</span></label>
             <label class="layer-chip"><input type="checkbox" id="chk-siyi" checked /><span>四夷諸国 (192)</span></label>
             <label class="layer-chip" title="四至八到の記載里数からNetworkX三辺測量で推計した座標とCHGIS座標の偏差ベクトル"><input type="checkbox" id="chk-trilat" /><span>三辺測量ベクトル</span></label>
           </div>
@@ -598,7 +609,7 @@
         </div>
 
         <div id="lm-cat-bar" class="is-hidden" role="toolbar" aria-label="山川古跡カテゴリフィルタ">
-          <button type="button" class="lm-cat-pill is-active" data-cat="ALL">すべて (7,427)</button>
+          <button type="button" class="lm-cat-pill is-active" data-cat="ALL">すべて (7,387)</button>
           <button type="button" class="lm-cat-pill" data-cat="山岳">⛰ 山岳</button>
           <button type="button" class="lm-cat-pill" data-cat="水系">💧 水系</button>
           <button type="button" class="lm-cat-pill" data-cat="故城">🏯 故城</button>
@@ -621,7 +632,7 @@
             </button>
           </div>
           <div id="scale-bar-box" aria-hidden="true">
-            <div class="scale-label" id="scale-label-text" title="治所間里程（n=1,253本）の直線距離÷記載里数の実測中央値（Q25=0.283〜Q75=0.440・道路屈曲込）で換算。度量衡換算（約0.56km/里）とは異なる。">500 km (道里換算 約1,393宋里)</div>
+            <div class="scale-label" id="scale-label-text" title="治所間里程（n=1,765本）の直線距離÷記載里数の実測中央値（Q25=0.295〜Q75=0.423・道路屈曲込）で換算。度量衡換算（約0.56km/里）とは異なる。">500 km (道里換算 約1,381宋里)</div>
             <div class="scale-ruler" id="scale-ruler-bar"></div>
           </div>
         </div>
@@ -648,7 +659,7 @@
 
         <div id="hover-tip" class="is-hidden" role="tooltip"></div>
 
-        <div id="gesture-guide">ホイールで拡大縮小（拡大すると所属1,240県・山川7,427箇所が自動表示） · 州府クリックで『四至八到』里程網・戸口・土産・原文を表示</div>
+        <div id="gesture-guide">ホイールで拡大縮小（拡大すると所属1,240県・山川7,387箇所が自動表示） · 州府クリックで『四至八到』里程網・戸口・土産・原文を表示</div>
       </div>
 
       <aside id="chronicle-pane" aria-label="十三道・州府詳細">
@@ -674,7 +685,7 @@
         </div>
 
         <div class="disclaimer-box">
-          ※本図は四庫全書本『太平寰宇記』全200巻（巻4・巻119は原闕。巻113〜118は清末『古逸叢書』影宋本で復元［巻114後半は欠］、巻119辰州は残巻・隣州四至により補完）を基にした歴史GISです。道境・州境はボロノイ分割による模式領域です。<strong>1宋里≈0.359km</strong>は度量衡換算（約0.56km/里）ではなく、治所間里程（n=1,253本）の実測中央値（道路屈曲込）です。燕雲十六州・安南・河西西域など太平興国時点で宋の実効支配外の地域も原書が唐旧制として併載（淡色破線で区別）。沿革・県・山川古跡・四夷を中心に和訳を収録（風俗・姓氏・人物は自動和訳・原文併記）。
+          ※本図は四庫全書本『太平寰宇記』全200巻（巻4・巻119は原闕。巻113〜118は清末『古逸叢書』影宋本で復元［巻114後半は欠］、巻119辰州は残巻・隣州四至により補完）を基にした歴史GISです。道境・州境はボロノイ分割による模式領域です。<strong>1宋里≈0.362km</strong>は度量衡換算（約0.56km/里）ではなく、治所間里程（n=1,765本）の実測中央値（道路屈曲込）です。燕雲十六州・安南・河西西域など太平興国時点で宋の実効支配外の地域も原書が唐旧制として併載（淡色破線で区別）。沿革・県・山川古跡・四夷を中心に和訳を収録（風俗・姓氏・人物は自動和訳・原文併記）。
         </div>
       </aside>
     </main>
@@ -719,22 +730,22 @@
         <div class="stat-grid-box">
           <div class="stat-card">
             <div class="stat-lbl">① 漢文テキスト・NER構造化</div>
-            <div class="stat-val" id="modal-stat-ner-val">全200巻 / 7,427古跡</div>
+            <div class="stat-val" id="modal-stat-ner-val">全200巻 / 7,387古跡</div>
             <div class="stat-sub" id="modal-stat-ner-sub">404州府軍監・配置済1,240県（本文延べ1,768県）・192四夷</div>
           </div>
           <div class="stat-card">
             <div class="stat-lbl">② 四至八到・空間三辺測量</div>
-            <div class="stat-val" id="modal-stat-edge-val">治所間 1,359 本</div>
-            <div class="stat-sub" id="modal-stat-edge-sub">全描画1,828／原文3,470件｜1宋里≈0.3590km（n=1,253, Q25=0.283–Q75=0.440）</div>
+            <div class="stat-val" id="modal-stat-edge-val">治所間 2,257 本</div>
+            <div class="stat-sub" id="modal-stat-edge-sub">全描画2,773／原文3,468件｜1宋里≈0.3620km（n=1,765, Q25=0.295–Q75=0.423）</div>
           </div>
         </div>
         <h3 style="font-size:13.5px;color:var(--vermilion);margin:12px 0 6px;">生成済みファイル（ローカル & Google Colab 共通）</h3>
         <ul style="margin:0;padding-left:18px;font-size:12.5px;">
           <li><strong>構造化JSON / CSV (<code>data/</code>)</strong>:
             <a href="data/taiping_huanyuji_prefectures.csv" download>taiping_huanyuji_prefectures.csv</a> <span id="csv-cnt-pref">(404州府軍監)</span> /
-            <a href="data/taiping_huanyuji_distances.csv" download>taiping_huanyuji_distances.csv</a> <span id="csv-cnt-dist">(3,470四至八到)</span> /
+            <a href="data/taiping_huanyuji_distances.csv" download>taiping_huanyuji_distances.csv</a> <span id="csv-cnt-dist">(3,468四至八到)</span> /
             <a href="data/taiping_huanyuji_counties.csv" download>taiping_huanyuji_counties.csv</a> <span id="csv-cnt-cnty">(1,240県)</span> /
-            <a href="data/taiping_huanyuji_landmarks.csv" download>taiping_huanyuji_landmarks.csv</a> <span id="csv-cnt-lm">(7,427山川古跡)</span>
+            <a href="data/taiping_huanyuji_landmarks.csv" download>taiping_huanyuji_landmarks.csv</a> <span id="csv-cnt-lm">(7,387山川古跡)</span>
           </li>
           <li><strong>標準 RFC 7946 GeoJSON (<code>geojson/</code>)</strong>:
             <a href="geojson/dao_regions.geojson" download>dao_regions.geojson</a> (十三道ポリゴン) /
@@ -769,10 +780,10 @@
     </div>
   </noscript>
 
-  <script src="js/china_geo_data.js?v=20261228b"></script>
-  <script src="js/taiping_atlas_data.js?v=20261228b"></script>
-  <script src="js/search_norm.js?v=20261228b"></script>
-  <script src="js/app.js?v=20261228b"></script>
+  <script src="js/china_geo_data.js?v=20261228c"></script>
+  <script src="js/taiping_atlas_data.js?v=20261228c"></script>
+  <script src="js/search_norm.js?v=20261228c"></script>
+  <script src="js/app.js?v=20261228c"></script>
 </body>
 </html>
 

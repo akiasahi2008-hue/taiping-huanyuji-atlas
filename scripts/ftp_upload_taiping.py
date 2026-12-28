@@ -63,6 +63,7 @@ def main():
     # 2. Directories required by the web app & links in index.html
     # (Skip unused 17MB terrain_relief.png if terrain_relief.webp is present, and skip internal temp reference_geo.json)
     SKIP_FILES = {"terrain_relief.png", "reference_geo.json", "translation_cache_ja.json"}
+    SKIP_PREFIXES = ("hero_demo_", "preview_")
 
     target_subdirs = [
         "css",
@@ -85,8 +86,8 @@ def main():
         ensure_remote_dir(ftp, remote_sub)
         for item in sorted(local_sub.iterdir()):
             if item.is_file():
-                if item.name in SKIP_FILES:
-                    print(f"  [SKIP] {item.name} (unused intermediate/raw file)")
+                if item.name in SKIP_FILES or item.name.startswith(SKIP_PREFIXES):
+                    print(f"  [SKIP] {item.name} (unused intermediate/raw/demo file)")
                     continue
                 upload_file(ftp, item, remote_sub)
                 total_files += 1
