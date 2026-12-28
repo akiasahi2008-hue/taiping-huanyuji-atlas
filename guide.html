@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>はじめに・使い方ガイド｜太平寰宇記 北宋太宗朝天下輿図</title>
+  <meta name="description" content="『太平寰宇記』歴史GIS（十三道・404州府軍監・配置済1,240県［延べ1,768県］・7,387山川古跡・192四夷諸国・四至八到3,468件）の初心者向け使い方ガイド。基本操作、4つの表示モード、四至八到里程網・唐宋戸口比較・四夷の読み方、注意点をわかりやすく解説します。" />
+  <link rel="canonical" href="https://aki-asahi.com/hobby/史書/太平寰宇記/guide.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:site_name" content="太平寰宇記 歴史GIS" />
+  <meta property="og:title" content="はじめに・使い方ガイド｜太平寰宇記 北宋太宗朝天下輿図" />
+  <meta property="og:description" content="北宋・楽史撰『太平寰宇記』全200巻（十三道・404州府軍監・1,240県・7,387山川古跡・192四夷諸国・皇朝総戸数6,544,528戸）の初心者向け使い方ガイド。" />
+  <meta property="og:url" content="https://aki-asahi.com/hobby/史書/太平寰宇記/guide.html" />
+  <meta property="og:image" content="https://aki-asahi.com/hobby/史書/太平寰宇記/assets/terrain_relief.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="はじめに・使い方ガイド｜太平寰宇記 北宋太宗朝天下輿図" />
+  <meta name="twitter:description" content="北宋・楽史撰『太平寰宇記』全200巻（十三道・404州府軍監・1,240県・7,387山川古跡・192四夷諸国）の初心者向け使い方ガイド。" />
+  <meta name="twitter:image" content="https://aki-asahi.com/hobby/史書/太平寰宇記/assets/terrain_relief.webp" />
+  <meta name="theme-color" content="#f3eee4" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/guide.css?v=20261229a" />
+</head>
+<body>
+  <header class="guide-header">
+    <div class="guide-header-inner">
+      <a class="guide-brand" href="index.html" aria-label="太平寰宇記 歴史GISを開く">
+        <span class="seal-mark">太平寰宇記</span>
+        <span class="brand-text">
+          <span class="brand-title">北宋太宗朝天下輿図</span>
+          <span class="brand-sub">使い方ガイド</span>
+        </span>
+      </a>
+      <nav class="guide-nav" aria-label="ページ内目次">
+        <a href="#quickstart">まず使う</a>
+        <a href="#screen">画面の見方</a>
+        <a href="#modes">表示モード</a>
+        <a href="#reading">里程・戸口・四夷</a>
+        <a href="#layers">レイヤー</a>
+        <a href="#highlights">見どころ</a>
+        <a href="#notes">注意点</a>
+      </nav>
+      <a class="open-map-btn" href="index.html">地図を開く <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="hero-badge">はじめての方へ</span>
+        <h1>北宋・太平興国の天下を、<br class="sp-br" />一枚の地図で読み解く。</h1>
+        <p class="hero-lead">
+          『太平寰宇記』は、北宋の楽史（らく し）が太宗の太平興国年間（976〜983年編、979年以降進上）に撰進した<strong>全200巻の全国地理総志</strong>です。本サイトはこの古典を空間構造化し、州府をクリックするだけで建置沿革・四至八到里程網・唐宋戸口・所属県・山川古跡・土産・現代日本語訳を地図上でたどれる歴史GISです。
+        </p>
+        <p class="hero-lead" style="font-size:13px;margin-top:-10px;">
+          ※四庫全書本で原闕の巻4・巻119のうち、<strong>巻113〜118は清末『古逸叢書』影宋本で復元</strong>（巻114後半は欠）、<strong>巻119辰州は残巻・隣州四至により補完</strong>しています。
+        </p>
+        <div class="hero-actions">
+          <a class="open-map-btn large" href="index.html">地図を開いてみる <span aria-hidden="true">→</span></a>
+          <a class="ghost-btn" href="#quickstart">まずは使い方を見る</a>
+        </div>
+        <div class="hero-stats" aria-label="収録データ確定数値">
+          <div class="hero-stat"><strong>404</strong><span>十三道・州府軍監</span></div>
+          <div class="hero-stat"><strong>1,240</strong><span>配置済県（延べ1,768県）</span></div>
+          <div class="hero-stat"><strong>7,387</strong><span>山川・古跡（NER抽出）</span></div>
+          <div class="hero-stat"><strong>192</strong><span>四夷諸国・部族</span></div>
+          <div class="hero-stat"><strong>3,468</strong><span>四至八到原文（描画2,773辺）</span></div>
+          <div class="hero-stat"><strong>6,544,528</strong><span>皇朝（北宋）総戸数</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <svg viewBox="0 0 560 390" role="img" aria-label="二京・長安と十三道・四至八到里程網を重ねた歴史地図のイメージ">
+          <defs>
+            <linearGradient id="t-bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f3ecde" />
+              <stop offset="0.55" stop-color="#e7e1d2" />
+              <stop offset="1" stop-color="#d7dedb" />
+            </linearGradient>
+            <pattern id="t-grid" width="35" height="35" patternUnits="userSpaceOnUse">
+              <path d="M 35 0 L 0 0 0 35" fill="none" stroke="rgba(43,38,34,0.08)" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="560" height="390" rx="24" fill="url(#t-bg)" />
+          <rect x="0" y="0" width="560" height="390" rx="24" fill="url(#t-grid)" />
+          <!-- 模式的な道領域 -->
+          <path d="M235 120 L345 110 L370 190 L285 215 L220 185 Z" fill="rgba(181,69,47,0.16)" stroke="rgba(181,69,47,0.35)" stroke-width="1.2" />
+          <path d="M125 130 L235 120 L220 185 L145 210 Z" fill="rgba(143,75,50,0.13)" stroke="rgba(143,75,50,0.3)" stroke-width="1.2" />
+          <path d="M220 185 L285 215 L265 295 L180 280 L165 225 Z" fill="rgba(153,70,82,0.13)" stroke="rgba(153,70,82,0.3)" stroke-width="1.2" />
+          <path d="M345 110 L440 120 L460 220 L370 190 Z" fill="rgba(46,95,133,0.13)" stroke="rgba(46,95,133,0.3)" stroke-width="1.2" />
+          <path d="M285 215 L370 190 L445 270 L325 325 L265 295 Z" fill="rgba(69,84,130,0.13)" stroke="rgba(69,84,130,0.3)" stroke-width="1.2" />
+          <path d="M225 58 L355 52 L390 108 L245 112 Z" fill="rgba(92,107,69,0.10)" stroke="rgba(92,107,69,0.45)" stroke-width="1.2" stroke-dasharray="5 4" />
+          <text x="315" y="79" fill="#5c6b45" font-size="11" font-family="'Noto Serif JP', serif">燕雲（唐旧制・破線）</text>
+          <!-- 四至八到ネットワーク -->
+          <g stroke="#2e7357" stroke-width="2" opacity="0.72">
+            <line x1="305" y1="158" x2="235" y2="162" />
+            <line x1="235" y1="162" x2="178" y2="176" />
+            <line x1="305" y1="158" x2="395" y2="178" />
+            <line x1="305" y1="158" x2="335" y2="232" />
+            <line x1="235" y1="162" x2="235" y2="238" />
+            <line x1="395" y1="178" x2="412" y2="245" />
+          </g>
+          <g stroke="#2e5f85" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.65">
+            <line x1="305" y1="158" x2="310" y2="95" />
+            <line x1="178" y1="176" x2="108" y2="128" />
+            <line x1="235" y1="238" x2="152" y2="262" />
+          </g>
+          <!-- 拠点 -->
+          <circle cx="305" cy="158" r="9" fill="#b5452f" stroke="#fffaf0" stroke-width="3" />
+          <circle cx="235" cy="162" r="7.5" fill="#b5452f" stroke="#fffaf0" stroke-width="2.5" />
+          <circle cx="178" cy="176" r="6.5" fill="#8f4b32" stroke="#fffaf0" stroke-width="2.5" />
+          <circle cx="395" cy="178" r="6" fill="#2e5f85" stroke="#fffaf0" stroke-width="2" />
+          <circle cx="335" cy="232" r="6" fill="#455482" stroke="#fffaf0" stroke-width="2" />
+          <circle cx="235" cy="238" r="6" fill="#994652" stroke="#fffaf0" stroke-width="2" />
+          <circle cx="412" cy="245" r="5.5" fill="#2e5f85" stroke="#fffaf0" stroke-width="2" />
+          <text x="317" y="153" fill="#7c2818" font-size="14" font-weight="700" font-family="'Noto Serif JP', serif">東京開封府</text>
+          <text x="204" y="148" fill="#7c2818" font-size="12.5" font-weight="600" font-family="'Noto Serif JP', serif">西京</text>
+          <text x="142" y="198" fill="#5d3a27" font-size="12" font-weight="600" font-family="'Noto Serif JP', serif">長安</text>
+          <text x="406" y="178" fill="#2e5f85" font-size="11.5" font-family="'Noto Serif JP', serif">揚州</text>
+          <text x="346" y="236" fill="#455482" font-size="11.5" font-family="'Noto Serif JP', serif">洪州</text>
+          <text x="245" y="250" fill="#994652" font-size="11.5" font-family="'Noto Serif JP', serif">荊州</text>
+          <text x="422" y="251" fill="#2e5f85" font-size="11.5" font-family="'Noto Serif JP', serif">昇州</text>
+          <g transform="translate(30, 28)">
+            <rect width="175" height="66" rx="11" fill="rgba(255,253,248,0.92)" stroke="rgba(43,38,34,0.14)" />
+            <text x="12" y="22" fill="#b5452f" font-size="10.5" font-weight="700" font-family="'Noto Sans JP', sans-serif">実測中央値 1宋里 ≈ 0.3559km</text>
+            <text x="12" y="39" fill="#5d554c" font-size="10" font-family="'Noto Sans JP', sans-serif">近傍治所間 n=1,270本（道路屈曲込）</text>
+            <text x="12" y="54" fill="#2e5f85" font-size="10" font-family="'Noto Sans JP', sans-serif">三辺測量 297州・中央値偏差 25.3km</text>
+          </g>
+        </svg>
+        <div class="hero-float-card" aria-hidden="true">
+          <div class="float-kicker">州府詳細カード（例）</div>
+          <div class="float-title">東京開封府（卷001・河南道）</div>
+          <div class="float-text">二京の首都。沿革・四至八到・主戸/客戸・領県16・山川古跡・土産・人物を現代語訳と漢文原文で確認できます。</div>
+          <div class="float-tags"><span>河南道</span><span>二京</span><span>四至八到</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="band">
+      <section id="quickstart" class="section">
+        <div class="section-head">
+          <span class="eyebrow">まず使う</span>
+          <h2>基本操作は、この4つだけです</h2>
+          <p>漢文の知識がなくても大丈夫です。地図を動かして、探して、州府をクリックするだけですぐに読み始められます。</p>
+        </div>
+
+        <div class="step-grid">
+          <article class="step-card">
+            <span class="step-num">1</span>
+            <h3>地図を動かす・拡大する</h3>
+            <p>ドラッグで移動、ホイールや右上の「＋」「－」で拡大縮小できます。拡大していくと<strong>所属県（1,240件）や山川古跡（7,387件）</strong>が自動的に現れます。</p>
+            <div class="step-hint">ドラッグ ／ ホイール ／ ＋ － ／ 全体表示</div>
+          </article>
+          <article class="step-card">
+            <span class="step-num">2</span>
+            <h3>横断検索で探す</h3>
+            <p>右パネル上部の検索ボックスから、<strong>州府・県・山川古跡・人物・土産・四夷</strong>をまとめて検索できます。日本語の新字体入力にも対応しています。</p>
+            <div class="step-hint">例：開封府 ／ 広州 → 廣州 ／ 麻黄 ／ 蔡邕 ／ 倭国</div>
+          </article>
+          <article class="step-card">
+            <span class="step-num">3</span>
+            <h3>州府をクリックして詳細を開く</h3>
+            <p>地図上の州府や右パネルの一覧をクリックすると詳細カードが開き、建置沿革（現代語訳＋原文切替）、唐宋戸口、三辺測量検証、四至八到、領県、風俗・土産・人物を確認できます。</p>
+            <div class="step-hint">「漢文原文（四庫全書本）を表示」で原文に切替</div>
+          </article>
+          <article class="step-card">
+            <span class="step-num">4</span>
+            <h3>下部ドックで道・四夷を絞る</h3>
+            <p>画面下部のドックから<strong>十三道と四夷（東夷・南蠻・西戎・北狄）</strong>を切り替えられます。「‹」「›」ボタンで巻順に前後の道へ移動することもできます。</p>
+            <div class="step-hint">全道総覧 ／ 河南道〜嶺南道 ／ 四夷諸国</div>
+          </article>
+        </div>
+
+        <div class="callout">
+          <span class="callout-mark">💡</span>
+          <p><strong>迷ったら：</strong>地図画面のヘッダーにある「はじめに」ボタンから、いつでもこのガイドに戻れます。GeoJSON・CSV・Colabノートブックの入手や出典確認は「データ」ボタンを開いてください。</p>
+        </div>
+      </section>
+    </div>
+
+    <section id="screen" class="section">
+      <div class="section-head">
+        <span class="eyebrow">画面の見方</span>
+        <h2>地図画面は、4つのエリアで構成されています</h2>
+        <p>情報量は豊富ですが、配置はシンプルです。文字が読みにくい場合はヘッダーの「A- / A+」スライダーで50%〜180%まで調整できます。</p>
+      </div>
+
+      <div class="screen-map-layout">
+        <div class="screen-mock" aria-hidden="true">
+          <div class="sm-header">
+            <span class="sm-brand">太平寰宇記</span>
+            <span class="sm-pill is-active">輿図政区</span>
+            <span class="sm-pill">四至八到網</span>
+            <span class="sm-pill">唐宋戸口比較</span>
+            <span class="sm-pill">山川・名勝古跡</span>
+            <span class="sm-spacer"></span>
+            <span class="sm-pill">レイヤー</span>
+            <span class="sm-pill sm-guide">はじめに</span>
+            <span class="sm-pill">データ</span>
+          </div>
+          <div class="sm-main">
+            <div class="sm-map">
+              <svg viewBox="0 0 520 290" preserveAspectRatio="xMidYMid slice">
+                <rect width="520" height="290" fill="#e2dfd5" />
+                <path d="M180 65 L325 60 L355 150 L240 175 L165 135 Z" fill="rgba(181,69,47,0.16)" stroke="rgba(181,69,47,0.35)" />
+                <path d="M325 60 L440 80 L450 205 L355 150 Z" fill="rgba(46,95,133,0.14)" stroke="rgba(46,95,133,0.32)" />
+                <path d="M240 175 L355 150 L410 250 L260 265 Z" fill="rgba(69,84,130,0.14)" stroke="rgba(69,84,130,0.32)" />
+                <line x1="270" y1="115" x2="205" y2="122" stroke="#2e7357" stroke-width="2" />
+                <line x1="270" y1="115" x2="365" y2="132" stroke="#2e7357" stroke-width="2" />
+                <line x1="270" y1="115" x2="305" y2="205" stroke="#2e5f85" stroke-width="1.6" stroke-dasharray="5 4" />
+                <circle cx="270" cy="115" r="7" fill="#b5452f" stroke="#fffaf0" stroke-width="2.5" />
+                <circle cx="205" cy="122" r="5" fill="#8f4b32" stroke="#fffaf0" stroke-width="2" />
+                <circle cx="365" cy="132" r="5" fill="#2e5f85" stroke="#fffaf0" stroke-width="2" />
+                <circle cx="305" cy="205" r="5" fill="#455482" stroke="#fffaf0" stroke-width="2" />
+              </svg>
+              <span class="sm-map-label">ドラッグ・ホイール拡大縮小</span>
+            </div>
+            <div class="sm-panel">
+              <div class="sm-search">州府・県・人物・土産を検索</div>
+              <div class="sm-panel-title">道別統計（収録州合計）</div>
+              <div class="sm-line"></div>
+              <div class="sm-line short"></div>
+              <div class="sm-panel-title">収録州・府・軍・監一覧</div>
+              <div class="sm-item is-selected">開封府（卷001）</div>
+              <div class="sm-item">河南府（卷003）</div>
+              <div class="sm-item">雍州（卷025）</div>
+              <div class="sm-panel-title">主な産物・タグ</div>
+              <div class="sm-chips"><span>麻黄</span><span>瓷器</span><span>絹</span></div>
+            </div>
+          </div>
+          <div class="sm-dock">
+            <span class="sm-dock-btn is-active">全道総覧</span>
+            <span class="sm-dock-btn">河南道</span>
+            <span class="sm-dock-btn">關西道</span>
+            <span class="sm-dock-btn">江南西道</span>
+            <span class="sm-dock-btn">四夷</span>
+            <span class="sm-spacer"></span>
+            <span class="sm-dock-nav">‹ 全道総覧 ›</span>
+          </div>
+        </div>
+
+        <ol class="screen-notes">
+          <li>
+            <span class="num">①</span>
+            <div>
+              <strong>ヘッダー（上部）</strong>
+              <p>4つの表示モード、文字サイズ調整（50%〜180%）、レイヤー設定、「はじめに」（本ガイド）、「データ」（GeoJSON/CSVダウンロード・出典）、GitHubリンクが並びます。</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">②</span>
+            <div>
+              <strong>地図ステージ（中央左）</strong>
+              <p>十三道の模式領域、州府軍監、四至八到里程網、戸口バブル、山川古跡、四夷諸国を描画します。左下には道里換算付きスケールバーを表示します。</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">③</span>
+            <div>
+              <strong>右サイドパネル＆詳細カード</strong>
+              <p>検索ボックス、選択中の道の戸口統計、収録州府一覧が表示されます。州府・県・古跡・四夷を選ぶと、このパネルが詳細カードに切り替わります。</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">④</span>
+            <div>
+              <strong>下部ドック</strong>
+              <p>十三道（河南道〜嶺南道）と四夷をワンクリックで切り替えられます。「‹」「›」ボタンで巻順に前後の道へ移動します。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="band">
+      <section id="modes" class="section">
+        <div class="section-head">
+          <span class="eyebrow">4つの表示モード</span>
+          <h2>ヘッダーのボタンで、視点が一瞬で切り替わります</h2>
+          <p>政治区画・交通里程・人口統計・山川古跡の4つの切り口から、北宋太宗朝の地理空間を探索できます。</p>
+        </div>
+
+        <div class="mode-grid">
+          <article class="mode-card" style="--mode-color:#b5452f;">
+            <span class="mode-name">輿図政区</span>
+            <h3>十三道と州府軍監の標準地図</h3>
+            <p>十三道の模式領域と404州府軍監（二京・旧都長安・各州府軍監）を見渡す基本モードです。拡大すると所属県や山川古跡も段階的に表示されます。</p>
+            <span class="mode-use">こんなとき：全体の配置を眺める／州府や県を探す</span>
+          </article>
+          <article class="mode-card" style="--mode-color:#2e5f85;">
+            <span class="mode-name">四至八到網</span>
+            <h3>交通里程ネットワークと迂回比</h3>
+            <p>各州巻頭の『四至八到』から抽出した治所間里程を有向線分で表示します。直線距離と記載里数の比（迂回比）で、一致（緑）・迂回路（青）・伝写異同や短縮（朱）を色分けします。</p>
+            <span class="mode-use">こんなとき：州間の交通網や里程精度を検証する</span>
+          </article>
+          <article class="mode-card" style="--mode-color:#a86832;">
+            <span class="mode-name">唐宋戸口比較</span>
+            <h3>唐開元戸と北宋皇朝戸のバブル比較</h3>
+            <p>404州府の唐開元戸数と北宋・皇朝戸数（主戸・客戸・合算）を比例バブルで比較します。内訳の有無と時代区分を色で分けており、唐宋間の人口移動が一目でつかめます。</p>
+            <span class="mode-use">こんなとき：江南開発や華北との人口規模を比べる</span>
+          </article>
+          <article class="mode-card" style="--mode-color:#3b7366;">
+            <span class="mode-name">山川・名勝古跡</span>
+            <h3>7,387件のNER抽出スポットを探索</h3>
+            <p>本文から自動抽出した<strong>7,387件</strong>の山川・古跡を表示します。左上に現れるカテゴリボタン（<strong>すべて／山岳／水系／故城／関津／陵墓／祠廟／亭台／古跡</strong>）で絞り込めます。</p>
+            <span class="mode-use">こんなとき：山・川・関所・陵墓・古跡をまとめて巡る</span>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section id="reading" class="section">
+      <div class="section-head">
+        <span class="eyebrow">データの読み方</span>
+        <h2>四至八到里程網・唐宋戸口比較・四夷の読み方</h2>
+        <p>数値や線が何を表しているかをあらかじめ知っておくと、誤読を防ぎつつ深く楽しめます。</p>
+      </div>
+
+      <div class="reading-grid">
+        <article class="reading-card is-net">
+          <span class="reading-kicker">四至八到網</span>
+          <h3>辺種別・1宋里・三辺測量</h3>
+          <p>里程データには<strong>原文抽出 3,468件</strong>があり、地図上では座標解決済みの<strong>2,773辺</strong>を描画しています。</p>
+          <ul class="reading-list">
+            <li><strong>辺種別の内訳</strong>：治所間 <strong>2,257辺</strong>（うち近傍 <code>pref_center</code> 1,360・都城 <code>capital</code> 897［表示専用］）／境界・属県 <code>border_or_county</code> <strong>516辺</strong></li>
+            <li><strong>1宋里の換算根拠</strong>：<strong>1宋里 ≈ 0.3559 km</strong>（近傍治所間 <code>n=1,270</code>本、<code>Q25=0.280〜Q75=0.440</code>）は直線距離÷記載里数の実測中央値（道路屈曲込）で、度量衡換算（約0.56km/里）とは異なります</li>
+            <li><strong>三辺測量の偏差</strong>：双方向近傍辺3本以上の <strong>297州府</strong> をHuberロバスト推定で検証。中央値 <strong>25.3 km</strong>・平均 <strong>32.7 km</strong>・最大 <strong>243.0 km</strong>（300km超0州）。有効近傍辺3本未満の <strong>107州府</strong> は対象外</li>
+          </ul>
+          <div class="reading-metric-box">
+            <strong>線色の目安（迂回比）</strong>：緑 0.7〜1.35（一致）／青 &lt;0.7（山岳・水路の迂回）／朱 &gt;1.35（伝写異同または短縮）
+          </div>
+        </article>
+
+        <article class="reading-card is-hh">
+          <span class="reading-kicker">唐宋戸口比較</span>
+          <h3>主戸・客戸・合算・欠測の区別</h3>
+          <p>収録州の合計は、<strong>皇朝（北宋）総戸数 6,544,528戸</strong>（主戸 3,734,670＋客戸 2,509,124＋主客合算のみ 300,472［桂陽監の山河戸差262戸を含む］）、<strong>唐開元総戸数 7,660,912戸</strong>（311州収録）です。</p>
+          <ul class="reading-list">
+            <li><strong>内訳あり</strong>：主戸（土着・税役負担戸）と客戸（移住・小作戸）を内外円の色分けで表示</li>
+            <li><strong>合算・主戸のみ</strong>：原典に主客の内訳がない州（主客合算）や客戸記載がない州は単色で表示</li>
+            <li><strong>欠測 ≠ 0戸</strong>：北宋戸数が記載されない<strong>113州</strong>（燕雲十六州の遼領・西域・羈縻州等）は「0戸」ではなく「記載なし」です。唐戸数がある場合は青い中空円（唐開元戸）で参考表示します</li>
+          </ul>
+          <div class="reading-metric-box">
+            <strong>バブル凡例</strong>：
+            <div class="dot-legend">
+              <span><i class="dot" style="background:#b5452f"></i>主戸</span>
+              <span><i class="dot" style="background:#d98a3c"></i>客戸</span>
+              <span><i class="dot" style="background:#c88a2b"></i>合算/主戸のみ</span>
+              <span><i class="dot" style="background:transparent;border:2px solid #5b7c99"></i>唐開元戸（北宋欠測）</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="reading-card is-siyi">
+          <span class="reading-kicker">四夷諸国（巻172〜200）</span>
+          <h3>192諸国・部族と座標の注意点</h3>
+          <p>巻172〜200の四夷編から<strong>192諸国・部族</strong>を収録し、下部ドックの「四夷」ボタンやレイヤーで表示できます。</p>
+          <ul class="reading-list">
+            <li><strong>四裔の内訳</strong>：東夷 17・南蠻 60・西戎 74・北狄 41</li>
+            <li><strong>長安里程は26件のみ</strong>：192件のうち長安までの里程記載があるのは <strong>26件</strong> のみで、残り166件は欠測です</li>
+            <li><strong>模式的・推定座標を含む</strong>：扶桑國・女國・羅刹國など史書上の比定に諸説がある国は模式配置であり、詳細カードに注記を付けています。初期表示範囲（東経66〜142度・北緯14〜55度）外の南海・西域諸国はズームアウトすると確認できます</li>
+          </ul>
+          <div class="reading-metric-box">
+            <strong>注意</strong>：「女國」は東夷・西戎の双方に登場する別項目です。原典欠字のある「榆□國」等は検索で「榆」と入力してもヒットします。
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="band">
+      <section id="layers" class="section">
+        <div class="section-head">
+          <span class="eyebrow">レイヤーと空間表現</span>
+          <h2>「実効支配外」「模式領域」「推定座標」の見分け方</h2>
+          <p>歴史地図として誤解なく読んでいただけるよう、境界ポリゴンや座標の性質を画面上で区別しています。</p>
+        </div>
+
+        <div class="layer-compare">
+          <article class="layer-card layer-border">
+            <div class="layer-top">
+              <span class="layer-swatch"></span>
+              <h3>北宋の実効支配外（淡色・破線）</h3>
+            </div>
+            <p>『太平寰宇記』には、太平興国時点で北宋の実効支配が及ばなかった地域も<strong>唐の旧制として併載</strong>されています（計61州府）。</p>
+            <ul>
+              <li><strong>燕雲十六州・東北旧制</strong>（河北道・河東道の幽・涿・薊・雲・蔚・朔州など／遼領）</li>
+              <li><strong>河西・西域諸州</strong>（隴右道の沙・瓜・伊・西・庭州など／吐蕃・回鶻・帰義軍等）</li>
+              <li><strong>安南諸州・羈縻州</strong>（嶺南道巻170〜171の交・峯・愛・驩州など／大瞿越）</li>
+            </ul>
+          </article>
+
+          <article class="layer-card layer-voronoi">
+            <div class="layer-top">
+              <span class="layer-swatch"></span>
+              <h3>ボロノイ模式領域と座標精度</h3>
+            </div>
+            <p><strong>十三道・州府軍監のポリゴンは実測の歴史的境界ではなく、各治所点からボロノイ分割で生成した模式領域</strong>です。</p>
+            <ul>
+              <li><strong>州府基準点</strong>：403州府をCHGIS・歴史地図集準拠の固定アンカーとして配置</li>
+              <li><strong>県座標</strong>：CHGIS基準点のほか、州治からの方位・里数推定や州域内推計配置を含む</li>
+              <li><strong>山川古跡</strong>：県治からの方位・里数×0.3559kmで配置（最大約120km上限）。里数欠測の古跡は県域内に推計配置</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="other-layers">
+          <h3>「レイヤー」メニューで切り替えられる項目</h3>
+          <div class="other-layer-grid">
+            <div><strong>十三道（模式領域）</strong><span>河南〜嶺南の十三道を色分け表示</span></div>
+            <div><strong>州府軍監・模式境 (404)</strong><span>各州府軍監のボロノイ領域を表示</span></div>
+            <div><strong>州府治所名</strong><span>ズームに応じて地名ラベルを自動整理</span></div>
+            <div><strong>四至八到里程網</strong><span>通常モードでも里程線分を重畳表示</span></div>
+            <div><strong>所属県・配置済 (1,240)</strong><span>県ポイントを表示（ズーム時も自動展開）</span></div>
+            <div><strong>山川古跡 (7,387)</strong><span>NER抽出した山川・古跡ポイント</span></div>
+            <div><strong>四夷諸国 (192)</strong><span>東夷・南蠻・西戎・北狄の諸国</span></div>
+            <div><strong>三辺測量ベクトル</strong><span>CHGIS基準点と推計座標の偏差線</span></div>
+            <div><strong>山川水系・地形／現代省界・省名</strong><span>現在地との位置関係を把握する参照層</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="highlights" class="section">
+      <div class="section-head">
+        <span class="eyebrow">見どころ・楽しみ方</span>
+        <h2>『太平寰宇記』ならではの探索アイデア</h2>
+        <p>地図上の点と古典テキスト、オープンデータがつながっているからこその楽しみ方です。</p>
+      </div>
+
+      <div class="highlight-grid">
+        <article class="highlight-card">
+          <span class="hl-kicker">読む</span>
+          <h3>原文と現代日本語訳を並べて読む</h3>
+          <p>沿革・県・山川古跡・四夷の多くに現代日本語訳と元号の西暦併記を収録しています。折りたたみを開けば四庫全書本の漢文原文とすぐに対照できます。</p>
+          <div class="hl-foot">沿革・県・古跡・四夷中心 ／ 原文併記</div>
+        </article>
+        <article class="highlight-card">
+          <span class="hl-kicker">比べる</span>
+          <h3>二京＋旧都・長安からの距離感</h3>
+          <p>北宋太宗朝の二京（<strong>東京開封府・西京河南府</strong>）と旧都<strong>長安（雍州）</strong>を軸に、当時の行政距離（里数）と現代の直線距離のズレを比べられます。</p>
+          <div class="hl-foot">※南京應天府（宋州）建置は1014年のため二京表記</div>
+        </article>
+        <article class="highlight-card">
+          <span class="hl-kicker">分析する</span>
+          <h3>唐開元から北宋初期への人口移動</h3>
+          <p>「唐宋戸口比較」モードにすると、江南東道・西道や福建方面での戸口増加と、安史の乱以降の華北の変化が視覚的に浮かび上がります。</p>
+          <div class="hl-foot">皇朝6,544,528戸 ／ 唐開元7,660,912戸</div>
+        </article>
+        <article class="highlight-card">
+          <span class="hl-kicker">たどる</span>
+          <h3>同名異地の州を区別して巡る</h3>
+          <p>霸州・保州・黎州・昌州・信州・環州（巻168／巻171）など同名の州が複数ありますが、内部IDで分離しているため県・古跡・里程が混ざりません。</p>
+          <div class="hl-foot">詳細カードと一覧で同名異地を注記</div>
+        </article>
+        <article class="highlight-card">
+          <span class="hl-kicker">探す</span>
+          <h3>7,387の山川古跡と土産・人物</h3>
+          <p>山岳・水系・故城・関津・陵墓・祠廟・亭台・古跡の8カテゴリに加え、各州の土産や歴史人物からも検索できます。旅や古典読書の相棒に便利です。</p>
+          <div class="hl-foot">8カテゴリ絞り込み ／ 新字体検索対応</div>
+        </article>
+        <article class="highlight-card">
+          <span class="hl-kicker">活用する</span>
+          <h3>GeoJSON・CSV・Colabで再解析</h3>
+          <p>ヘッダーの「データ」ボタンから、標準 GeoJSON・CSV・Google Colab ノートブックを直接ダウンロードして QGIS や Python で二次利用できます。</p>
+          <div class="hl-foot">MITライセンス ／ GitHub全データ公開</div>
+        </article>
+      </div>
+
+      <div class="try-box">
+        <div>
+          <span class="eyebrow">検索のヒント</span>
+          <h3>まずはこの言葉で検索してみてください</h3>
+          <p>旧字体（繁体字）で収録されていますが、日本の新字体でも検索できます。</p>
+        </div>
+        <div class="try-chips" aria-label="おすすめ検索ワード">
+          <span>開封府</span>
+          <span>長安</span>
+          <span>広州</span>
+          <span>宣州</span>
+          <span>麻黄</span>
+          <span>蔡邕</span>
+          <span>倭国</span>
+          <span>白帝城</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="band">
+      <section id="notes" class="section">
+        <div class="section-head">
+          <span class="eyebrow">注意点・出典・ライセンス</span>
+          <h2>ご利用にあたって知っておいていただきたいこと</h2>
+          <p>原典の欠巻や自動処理の範囲について、わかるように明記しています。</p>
+        </div>
+
+        <div class="note-grid">
+          <article class="note-card">
+            <h3>欠巻と補完の扱い</h3>
+            <p>四庫全書本『太平寰宇記』では<strong>巻4（河南道四・西京二）と巻119が原闕</strong>です。<strong>巻113〜118は清末『古逸叢書』影宋本で復元</strong>（巻114後半は欠）、<strong>巻119辰州は残巻と隣州四至で補完</strong>しています（戸数等の原典欠測項目は補完していません）。</p>
+          </article>
+          <article class="note-card">
+            <h3>県配置率（1,240 / 1,768）</h3>
+            <p>各州本文に記載された領県・羈縻県は延べ <strong>1,768県</strong> あり、このうち座標配置・構造化済みの県レコードが <strong>1,240県</strong> です。瀘州・戎州・濶州などの羈縻県を多く含む地域は延べ数と配置済数に差が出ます。</p>
+          </article>
+          <article class="note-card">
+            <h3>AI生成の現代日本語訳</h3>
+            <p>現代日本語訳（沿革・所属県・山川古跡・四夷中心）はAIを活用して生成したものです。風俗・姓氏・人物は自動和訳と漢文原文の併記が中心で、一部に未訳や自動翻訳特有の表現が残ります。厳密な引用・研究の際は必ず併記の漢文原文と底本をご確認ください。</p>
+          </article>
+          <article class="note-card warn">
+            <h3>現代の正確な測量図ではありません</h3>
+            <p>本図は北宋期の地理書を可視化した歴史GISです。道境・州境はボロノイ分割の模式領域であり、推定座標も含みます。現在の行政界・河川改修・防災情報などの確認には使用しないでください。</p>
+          </article>
+        </div>
+
+        <div class="sources">
+          <h3>出典・ライセンス</h3>
+          <div class="source-chips">
+            <span>原典テキスト：<a href="https://zh.wikisource.org/wiki/太平寰宇記" target="_blank" rel="noopener noreferrer">Wikisource『太平寰宇記』</a>（四庫全書本・古逸叢書影宋本）</span>
+            <span>基礎地理座標：CHGIS（Harvard Yenching Institute / Fudan University）準拠</span>
+            <span>参照レイヤー：現代省界・河川・陰影起伏図（<code>china_geo_data.js</code> / <code>terrain_relief.webp</code>）</span>
+            <span>コードライセンス：MIT License</span>
+          </div>
+          <p>
+            構造化データ（GeoJSON / CSV）・解析スクリプト・ライセンス全文は
+            <a href="https://github.com/akiasahi2008-hue/taiping-huanyuji-atlas" target="_blank" rel="noopener noreferrer">GitHub リポジトリ（taiping-huanyuji-atlas）</a>
+            および地図画面の「データ」モーダルから確認できます。
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <section class="final-cta-wrap">
+      <div class="final-cta">
+        <span class="eyebrow">さあ、始めましょう</span>
+        <h2>地図を開いて、北宋・太平興国の天下を巡る。</h2>
+        <p>まずは「開封府」「長安」「広州」などを検索して詳細カードを開くところから。4つの表示モードを切り替えると、交通網・人口・山川古跡のつながりが見えてきます。</p>
+        <a class="open-map-btn large" href="index.html">天下輿図を開く <span aria-hidden="true">→</span></a>
+        <p class="final-note">地図画面ヘッダーの「はじめに」ボタンから、いつでもこのガイドに戻れます。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="guide-footer">
+    <div class="guide-footer-inner">
+      <div class="footer-brand">
+        <span class="seal-mark small">太平寰宇記</span>
+        <span>北宋太宗朝天下輿図</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">地図を開く</a>
+        <a href="#quickstart">まず使う</a>
+        <a href="#reading">データの読み方</a>
+        <a href="#notes">注意点・出典</a>
+      </div>
+      <p class="footer-note">北宋・楽史撰『太平寰宇記』全二百巻 歴史GIS — akiasahi2008-hue</p>
+    </div>
+  </footer>
+</body>
+</html>

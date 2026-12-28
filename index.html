@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>太平寰宇記 · 北宋太宗朝天下輿図（全二百巻空間解析・十三道州県・四至八到里程網・山川古跡GIS）</title>
   <meta name="description" content="北宋・楽史撰『太平寰宇記』全二百巻を固有表現抽出（NER）・四至八到ネットワーク三辺測量（NetworkX/Shapely）・CHGIS突合により空間構造化したインタラクティブ歴史地理情報システム（GIS）。十三道・404州府軍監・1,240県（本文延べ1,768県）・7,387山川古跡・治所間2,257本（全描画2,773本／原文3,468件）・192四夷諸国・唐宋戸口統計を収録。" />
+  <link rel="canonical" href="https://aki-asahi.com/hobby/史書/太平寰宇記/index.html" />
   <meta property="og:title" content="太平寰宇記 · 北宋太宗朝天下輿図（歴史GIS）" />
   <meta property="og:description" content="北宋・楽史撰『太平寰宇記』全二百巻を空間構造化したインタラクティブ歴史GIS。十三道・404州府軍監・1,240県・7,387山川古跡・192四夷諸国を収録。" />
   <meta property="og:type" content="website" />
@@ -12,17 +13,12 @@
   <meta property="og:site_name" content="太平寰宇記 歴史GIS" />
   <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#f3eee4" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="太平寰宇記 · 北宋太宗朝天下輿図" />
-  <meta property="og:description" content="北宋・楽史『太平寰宇記』全二百巻を空間構造化した歴史GIS。十三道・404州府軍監・1,240県（本文延べ1,768県）・7,427山川古跡・192四夷諸国・四至八到里程網を収録。" />
-  <meta property="og:url" content="https://aki-asahi.com/hobby/史書/太平寰宇記/index.html" />
-  <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261228d" />
+  <link rel="stylesheet" href="css/style.css?v=20261229a" />
   <style>
     .back-to-portal-btn {
       display: inline-flex;
@@ -516,6 +512,10 @@
           <span class="caret-mark" aria-hidden="true">▾</span>
         </button>
 
+        <a id="act-guide-link" class="action-btn subtle" href="guide.html" title="このサイトの見どころ・基本的な使い方を表示" style="text-decoration:none;display:inline-flex;align-items:center;">
+          <span>はじめに</span>
+        </a>
+
         <button id="act-data-modal" class="action-btn subtle" type="button" title="GeoJSON・CSV・Colabノートブック・解析統計・GitHubリポジトリを表示">
           <svg class="btn-svg" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2.5 13.5h11M8 2v8.5M4.8 7.5L8 10.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>データ</span>
@@ -776,14 +776,14 @@
     <div style="padding:24px;text-align:center;font-family:serif;">
       <h1>『太平寰宇記』北宋太宗朝天下輿図</h1>
       <p>本インタラクティブ歴史GISの閲覧には JavaScript を有効にしてください。</p>
-      <p><a href="../史書.html">← 史書ポータルへ戻る</a></p>
+      <p><a href="guide.html">使い方ガイド（はじめに）</a> ／ <a href="../史書.html">← 史書ポータルへ戻る</a></p>
     </div>
   </noscript>
 
-  <script src="js/china_geo_data.js?v=20261228d"></script>
-  <script src="js/taiping_atlas_data.js?v=20261228d"></script>
-  <script src="js/search_norm.js?v=20261228e"></script>
-  <script src="js/app.js?v=20261228d"></script>
+  <script src="js/china_geo_data.js?v=20261229a"></script>
+  <script src="js/taiping_atlas_data.js?v=20261229a"></script>
+  <script src="js/search_norm.js?v=20261229a"></script>
+  <script src="js/app.js?v=20261229a"></script>
 </body>
 </html>
 

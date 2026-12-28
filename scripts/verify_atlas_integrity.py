@@ -246,6 +246,40 @@ def main() -> int:
     if "桂陽監" in p_map and "山河戸" not in (p_map["卷117_桂陽監"].get("household_note") or ""):
         errors.append("桂陽監 missing 山河戸 note")
 
+    # 10. guide.html & header link checks
+    guide_path = BASE / "guide.html"
+    guide_css_path = BASE / "css" / "guide.css"
+    if not guide_path.exists():
+        errors.append("guide.html missing")
+    if not guide_css_path.exists():
+        errors.append("css/guide.css missing")
+    if 'id="act-guide-link"' not in html or 'href="guide.html"' not in html:
+        errors.append("index.html missing header 'はじめに' link to guide.html")
+    ns_match = re.search(r"<noscript>(.*?)</noscript>", html, flags=re.S)
+    if not ns_match or 'href="guide.html"' not in ns_match.group(1):
+        errors.append("index.html <noscript> missing link to guide.html")
+    if "7,427" in html:
+        errors.append("index.html still contains stale 7,427 count")
+    if html.count('property="og:title"') != 1:
+        errors.append(f"index.html duplicate og:title tags: {html.count('property=\"og:title\"')}")
+    if guide_path.exists():
+        ghtml = guide_path.read_text(encoding="utf-8")
+        for tok in (
+            'rel="canonical"',
+            'https://aki-asahi.com/hobby/史書/太平寰宇記/guide.html',
+            'property="og:title"',
+            'name="twitter:card"',
+            'href="index.html"',
+            "404", "1,240", "1,768", "7,387", "192",
+            "3,468", "2,773", "2,257", "516",
+            "6,544,528", "0.3559", "297", "25.3", "32.7", "243.0", "107", "26",
+        ):
+            if tok not in ghtml:
+                errors.append(f"guide.html missing expected content/stat: {tok}")
+    ftp_txt = (BASE / "scripts" / "ftp_upload_taiping.py").read_text(encoding="utf-8")
+    if "guide.html" not in ftp_txt:
+        errors.append("scripts/ftp_upload_taiping.py missing guide.html")
+
     print("=== VERIFY ATLAS INTEGRITY REPORT ===")
     print("Meta:", json.dumps(meta, ensure_ascii=False))
     print(f"Calibration breakdown: pref_center={meta.get('calibration_pref_center_count')}, capital={meta.get('calibration_capital_count')} (display-only total={meta.get('capital_edge_count')})")

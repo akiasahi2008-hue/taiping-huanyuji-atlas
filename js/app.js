@@ -273,7 +273,7 @@
       if (this._loadingTextsScript) return;
       this._loadingTextsScript = true;
       const s = document.createElement('script');
-      s.src = 'js/taiping_atlas_texts.js?v=20261228d';
+      s.src = 'js/taiping_atlas_texts.js?v=20261229a';
       s.async = true;
       document.body.appendChild(s);
     }
