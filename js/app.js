@@ -119,6 +119,7 @@
       this.countiesByPref = new Map();
       this.landmarksByPref = new Map();
       this.edgesBySource = new Map();
+      this.prefKeyByVolName = new Map();
 
       this.textsLoaded = false;
       this._textsCallbacks = [];
@@ -131,6 +132,7 @@
 
       this._indexData();
       this._cacheDom();
+      this._syncDynamicCounts();
       this._initBaseMap();
       this._initDaoDock();
       this._bindEvents();
@@ -175,15 +177,24 @@
 
         this.prefByName.set(p.name, p);
         this.prefById.set(p.id, p);
-        this.countiesByPref.set(p.name, []);
-        this.landmarksByPref.set(p.name, []);
-        this.edgesBySource.set(p.name, []);
+        this.prefKeyByVolName.set(`${p.vol}::${p.name}`, p.id);
+        this.countiesByPref.set(p.id, []);
+        this.landmarksByPref.set(p.id, []);
+        this.edgesBySource.set(p.id, []);
       }
 
       // Capitals alias lookup
       if (this.prefByName.has('開封府')) this.prefByName.set('東京', this.prefByName.get('開封府'));
       if (this.prefByName.has('河南府')) this.prefByName.set('西京', this.prefByName.get('河南府'));
       if (this.prefByName.has('雍州')) this.prefByName.set('長安', this.prefByName.get('雍州'));
+
+      const resolvePrefId = (vol, name) => {
+        if (vol && this.prefKeyByVolName.has(`${vol}::${name}`)) {
+          return this.prefKeyByVolName.get(`${vol}::${name}`);
+        }
+        const p = this.prefByName.get(name);
+        return p ? p.id : null;
+      };
 
       for (const e of this.data.edges) {
         const [x1, y1] = this.projector.toScreen(e.source_coord[0], e.source_coord[1]);
@@ -192,8 +203,9 @@
         e._y1 = y1;
         e._x2 = x2;
         e._y2 = y2;
-        if (this.edgesBySource.has(e.source)) {
-          this.edgesBySource.get(e.source).push(e);
+        const pid = resolvePrefId(e.vol, e.source);
+        if (pid && this.edgesBySource.has(pid)) {
+          this.edgesBySource.get(pid).push(e);
         }
       }
 
@@ -201,8 +213,10 @@
         const [sx, sy] = this.projector.toScreen(c.coord[0], c.coord[1]);
         c._sx = sx;
         c._sy = sy;
-        if (this.countiesByPref.has(c.prefecture)) {
-          this.countiesByPref.get(c.prefecture).push(c);
+        const pid = resolvePrefId(c.vol, c.prefecture);
+        c._prefId = pid;
+        if (pid && this.countiesByPref.has(pid)) {
+          this.countiesByPref.get(pid).push(c);
         }
       }
 
@@ -230,8 +244,10 @@
         const [sx, sy] = this.projector.toScreen(lm.xy[0], lm.xy[1]);
         lm._sx = sx;
         lm._sy = sy;
-        if (this.landmarksByPref.has(lm.p)) {
-          this.landmarksByPref.get(lm.p).push(lm);
+        const pid = resolvePrefId(lm.v, lm.p);
+        lm._prefId = pid;
+        if (pid && this.landmarksByPref.has(pid)) {
+          this.landmarksByPref.get(pid).push(lm);
         }
       }
 
@@ -256,7 +272,7 @@
       if (this._loadingTextsScript) return;
       this._loadingTextsScript = true;
       const s = document.createElement('script');
-      s.src = 'js/taiping_atlas_texts.js';
+      s.src = 'js/taiping_atlas_texts.js?v=20261228a';
       s.async = true;
       document.body.appendChild(s);
     }
@@ -819,17 +835,65 @@
       }
     }
 
+    _syncDynamicCounts() {
+      const m = this.data.meta || {};
+      const nPref = fmtNum(m.prefecture_count ?? this.data.prefectures.length);
+      const nCnty = fmtNum(m.county_count ?? this.data.counties.length);
+      const nListedCnty = fmtNum(m.listed_county_names_count ?? this.data.counties.length);
+      const nLm = fmtNum(m.landmark_count ?? this.data.landmarks.length);
+      const nEdge = fmtNum(m.distance_edge_count ?? this.data.edges.length);
+      const nDistTot = fmtNum(m.total_distance_records ?? this.data.edges.length);
+      const nSiyi = fmtNum(m.siyi_count ?? this.data.siyi.length);
+      const kmPerLi = Number(m.calibrated_km_per_li || 0.3713);
+
+      const setLbl = (chk, text) => {
+        const span = chk && chk.parentElement && chk.parentElement.querySelector('span');
+        if (span) span.textContent = text;
+      };
+      setLbl(this.chkPrefectures, `州府軍監境 (${nPref})`);
+      setLbl(this.chkCounties, `所属県・配置済 (${nCnty})`);
+      setLbl(this.chkLandmarks, `山川古跡 (${nLm})`);
+      setLbl(this.chkSiyi, `四夷諸国 (${nSiyi})`);
+
+      const btnNet = document.querySelector('.mode-switch-btn[data-mode="network"]');
+      if (btnNet) btnNet.title = `『四至八到』州間里程網（描画${nEdge}本／原文抽出${nDistTot}件）と三辺測量誤差の可視化`;
+      const btnLm = document.querySelector('.mode-switch-btn[data-mode="landmarks"]');
+      if (btnLm) btnLm.title = `固有表現抽出（NER）で抽出した${nLm}件の山川・故城・陵墓・祠廟マップ`;
+
+      const lmAllBtn = document.querySelector('.lm-cat-pill[data-cat="ALL"]');
+      if (lmAllBtn) lmAllBtn.textContent = `すべて (${nLm})`;
+
+      const guide = document.getElementById('gesture-guide');
+      if (guide) guide.textContent = `ホイールで拡大縮小（拡大すると所属${nCnty}県・山川${nLm}箇所が自動表示） · 州府クリックで『四至八到』里程網・戸口・土産・原文を表示`;
+
+      const mStat1 = document.getElementById('modal-stat-ner-val');
+      if (mStat1) mStat1.textContent = `全200巻 / ${nLm}古跡`;
+      const mStat1Sub = document.getElementById('modal-stat-ner-sub');
+      if (mStat1Sub) mStat1Sub.textContent = `${nPref}州府軍監・配置済${nCnty}県（本文延べ${nListedCnty}県）・${nSiyi}四夷`;
+      const mStat2 = document.getElementById('modal-stat-edge-val');
+      if (mStat2) mStat2.textContent = `描画 ${nEdge} 本`;
+      const mStat2Sub = document.getElementById('modal-stat-edge-sub');
+      if (mStat2Sub) mStat2Sub.textContent = `原文${nDistTot}件｜実測中央値: 1宋里≈${kmPerLi.toFixed(4)}km（道路屈曲込）`;
+      const scaleLbl = document.getElementById('scale-label-text');
+      if (scaleLbl) {
+        const liPer500 = Math.round(500 / kmPerLi);
+        scaleLbl.textContent = `500 km (道里換算 約${liPer500.toLocaleString()}宋里)`;
+        scaleLbl.title = `CHGIS既知州間の直線距離÷四至八到記載里数の実測中央値（1宋里≈${kmPerLi.toFixed(4)}km・道路屈曲込）で換算。度量衡換算（約0.56km/里）とは異なる。`;
+      }
+    }
+
     _applyCamera() {
       const { x, y, k } = this.camera;
       this.cameraRig.setAttribute('transform', `translate(${x.toFixed(2)},${y.toFixed(2)}) scale(${k.toFixed(4)})`);
       const visualBoost = k > 1.0 ? Math.min(1.65, Math.pow(k, 0.24)) : 1.0;
       const invK = visualBoost / Math.max(1.0, k);
       this.svg.style.setProperty('--inv-k', invK.toFixed(5));
+      const kmPerLi = Number((this.data.meta && this.data.meta.calibrated_km_per_li) || 0.3713);
       const rawKm = 500 / k;
       const kmPerScreen = rawKm >= 10 ? Math.round(rawKm) : Number(rawKm.toFixed(1));
-      const liPerScreen = Math.round(rawKm / 0.3721);
+      const liPerScreen = Math.round(rawKm / kmPerLi);
       const lbl = document.getElementById('scale-label-text');
-      if (lbl) lbl.textContent = `${kmPerScreen} km (約${liPerScreen.toLocaleString()}宋里)`;
+      if (lbl) lbl.textContent = `${kmPerScreen} km (道里換算 約${liPerScreen.toLocaleString()}宋里)`;
     }
 
     zoomByFactor(factor) {
@@ -926,7 +990,7 @@
       }
       const key = `${this.activeDaoId}:${this.chkPrefectures.checked}`;
       if (this._renderedPrefKey === key) {
-        // Fast O(1) selection class toggle without rebuilding 387 SVG paths
+        // Fast O(1) selection class toggle without rebuilding all SVG paths
         const prevSel = this.grpPrefectures.querySelector('.pref-poly.is-selected');
         if (prevSel) prevSel.classList.remove('is-selected');
         if (this.selectedPref) {
@@ -1067,22 +1131,24 @@
       let html = '';
       const isSiyi = this.activeDaoId === 'siyi';
       for (const p of this.data.prefectures) {
-        const isCap = p.name === '開封府' || p.name === '河南府' || p.name === '雍州';
+        const isTwoCap = p.name === '開封府' || p.name === '河南府';
+        const isOldCap = p.name === '雍州';
+        const isKeyCity = isTwoCap || isOldCap;
         if (isSiyi) {
-          if (!isCap) continue;
+          if (!isKeyCity) continue;
         } else if (this.activeDaoId !== 'ALL' && p.dao_id !== this.activeDaoId) {
           continue;
         }
         const isFu = p.name.endsWith('府');
-        const r = isCap ? 4.0 : isFu ? 3.0 : 2.3;
-        const fill = isCap ? '#b5452f' : isFu ? '#8f3524' : '#3a322b';
-        const fSize = isCap ? 11.0 : isFu ? 9.6 : 8.5;
+        const r = isTwoCap ? 4.2 : isOldCap ? 3.8 : isFu ? 3.0 : 2.3;
+        const fill = isTwoCap ? '#b5452f' : isOldCap ? '#b87d1e' : isFu ? '#8f3524' : '#3a322b';
+        const fSize = isTwoCap ? 11.2 : isOldCap ? 10.6 : isFu ? 9.6 : 8.5;
         const opacity = isSiyi ? '0.75' : '1.0';
         const capLabel = isSiyi && p.name === '雍州' ? '長安（雍州）' : p.name;
         html += `<g class="pref-node" data-pref-id="${escHtml(p.id)}" transform="translate(${p._sx.toFixed(3)},${p._sy.toFixed(3)})" style="cursor:pointer" opacity="${opacity}">
           <g class="inv-scale">
             <circle cx="0" cy="0" r="${r}" fill="${fill}" stroke="#fbf8f1" stroke-width="0.8"/>
-            <text x="0" y="${(-r - 2.6).toFixed(1)}" text-anchor="middle" font-family="var(--serif-stack)" font-size="${fSize}" font-weight="${isCap || isFu ? '700' : '500'}" fill="${isCap ? '#9c2c18' : '#2b2622'}">${escHtml(capLabel)}</text>
+            <text x="0" y="${(-r - 2.6).toFixed(1)}" text-anchor="middle" font-family="var(--serif-stack)" font-size="${fSize}" font-weight="${isKeyCity || isFu ? '700' : '500'}" fill="${isTwoCap ? '#9c2c18' : isOldCap ? '#7a5210' : '#2b2622'}">${escHtml(capLabel)}</text>
           </g>
         </g>`;
       }
@@ -1156,7 +1222,7 @@
         }
       }
 
-      // 1. Counties (1,150) with Viewport Culling + Exact Bounding-Box Label Decluttering
+      // 1. Counties with Viewport Culling + Exact Bounding-Box Label Decluttering
       if (!showCounties) {
         this.grpCounties.innerHTML = '';
       } else {
@@ -1192,7 +1258,7 @@
         this.grpCounties.innerHTML = cHtml;
       }
 
-      // 2. Landmarks (6,934) with Viewport Culling + Exact Bounding-Box Label Decluttering
+      // 2. Landmarks with Viewport Culling + Exact Bounding-Box Label Decluttering
       if (!showLandmarks) {
         this.grpLandmarks.innerHTML = '';
       } else {
@@ -1257,7 +1323,7 @@
       const showRayText = k < 18.0;
       const rayOpacity = k >= 12.0 ? '0.35' : '0.88';
 
-      const outgoing = this.edgesBySource.get(pref.name) || [];
+      const outgoing = this.edgesBySource.get(pref.id) || [];
 
       // Group outgoing edges by target to prevent text overlap between multiple records (e.g., center vs county border)
       const byTarget = new Map();
@@ -1342,11 +1408,13 @@
       const daoObj = isAll ? null : this.daoById.get(this.activeDaoId);
 
       if (isAll) {
+        const m = this.data.meta || {};
+        const nPref = fmtNum(m.prefecture_count ?? this.data.prefectures.length);
         titleEl.textContent = '天下十三道・四夷総覧';
         spanEl.textContent = '全二百巻（北宋・太平興国年間）';
-        seatEl.textContent = '東京開封府 · 西京河南府 · 十三道387州府軍監';
+        seatEl.textContent = `東京開封府 · 西京河南府 · 十三道${nPref}州府軍監`;
         descEl.textContent =
-          '『太平寰宇記』は北宋太宗の太平興国年間（976〜983）に楽史が撰進した全200巻の全国地理総志。唐の十道志・元和郡県図志を継承しつつ、五代十国の分裂を経て再統一された北宋初期の州・府・軍・監、管轄県、四至八到（里程）、唐開元戸と宋皇朝戸（主戸・客戸）、風俗・姓氏・人物・土産・山川古跡を網羅する。';
+          '『太平寰宇記』は北宋太宗の太平興国年間（976〜983）に楽史が撰進した全200巻の全国地理総志。唐の十道志・元和郡県図志を継承しつつ、五代十国の分裂を経て再統一された北宋初期の州・府・軍・監、管轄県、四至八到（里程）、唐開元戸と宋皇朝戸（主戸・客戸）、風俗・姓氏・人物・土産・山川古跡を網羅する。※燕雲十六州・安南・河西西域など太平興国時点で宋の実効支配外の地域も原書が唐旧制として収録しているため併載する。';
       } else if (daoObj) {
         titleEl.textContent = daoObj.name;
         spanEl.textContent = daoObj.vols;
@@ -1417,19 +1485,20 @@
       const songZhu = prefs.reduce((s, p) => s + (p.song_zhu_households || 0), 0);
       const songKe = prefs.reduce((s, p) => s + (p.song_ke_households || 0), 0);
       const songCombined = Math.max(0, songHH - songZhu - songKe);
-      const cntyCount = prefs.reduce((s, p) => s + p.county_names.length, 0);
-      const lmCount = prefs.reduce((s, p) => s + (this.landmarksByPref.get(p.name) || []).length, 0);
+      const listedCntyCount = prefs.reduce((s, p) => s + p.county_names.length, 0);
+      const mappedCntyCount = prefs.reduce((s, p) => s + (this.countiesByPref.get(p.id) || []).length, 0);
+      const lmCount = prefs.reduce((s, p) => s + (this.landmarksByPref.get(p.id) || []).length, 0);
 
       statsEl.innerHTML = `<div class="stat-grid-box">
         <div class="stat-card">
           <div class="stat-lbl">管轄州府軍監 / 所属県</div>
-          <div class="stat-val">${prefs.length} 州府 / ${cntyCount} 県</div>
-          <div class="stat-sub">NER山川古跡: ${fmtNum(lmCount)} 箇所</div>
+          <div class="stat-val">${prefs.length} 州府 / ${fmtNum(mappedCntyCount)} 県</div>
+          <div class="stat-sub" title="左は独立立項・座標配置済の県数、括弧内は各州本文記載の領県・羈縻県の延べ数">本文延べ${fmtNum(listedCntyCount)}県 · 古跡${fmtNum(lmCount)}</div>
         </div>
         <div class="stat-card">
           <div class="stat-lbl">皇朝（北宋）総戸数</div>
           <div class="stat-val">${fmtNum(songHH)} 戸</div>
-          <div class="stat-sub">主戸 ${fmtNum(songZhu)} / 客戸 ${fmtNum(songKe)}${songCombined > 0 ? ` / 合算 ${fmtNum(songCombined)}` : ''}</div>
+          <div class="stat-sub" title="主客内訳不詳は「主客共〇〇戸」等と合算のみで記載された州の合計">主 ${fmtNum(songZhu)} / 客 ${fmtNum(songKe)}${songCombined > 0 ? ` / 内訳不詳 ${fmtNum(songCombined)}` : ''}</div>
         </div>
       </div>`;
 
@@ -1437,10 +1506,19 @@
       for (const p of prefs) {
         const isSel = this.selectedPref && this.selectedPref.id === p.id;
         const distCount = p.distance_count != null ? p.distance_count : (p.distances ? p.distances.length : 0);
+        const badges = [];
+        if (p.restoration_source) {
+          const shortRest = p.restoration_source.includes('残巻') ? '残巻補' : '宋本補';
+          badges.push(`<span style="font-size:9.5px;background:rgba(46,95,133,0.12);color:#1f496b;padding:0 4px;border-radius:3px;margin-left:3px;" title="${escHtml(p.restoration_source)}">${shortRest}</span>`);
+        }
+        if (p.non_song_control) {
+          badges.push(`<span style="font-size:9.5px;background:rgba(168,104,50,0.14);color:#7a4416;padding:0 4px;border-radius:3px;margin-left:3px;" title="${escHtml(p.non_song_control)}">唐旧制</span>`);
+        }
+        const subExtra = p.disambig_note ? ` <span style="font-size:10px;color:#8c4800">※${escHtml(p.disambig_note.slice(0, 14))}…</span>` : '';
         pHtml += `<div class="pref-list-item${isSel ? ' is-selected' : ''}" data-pref-id="${escHtml(p.id)}">
           <div>
-            <strong>${escHtml(p.name)}</strong>
-            <span style="font-size:11px;color:var(--text-muted)">${p.jun_name ? `(${escHtml(p.jun_name)})` : ''} · ${escHtml(p.vol)}</span>
+            <strong>${escHtml(p.name)}</strong>${badges.join('')}
+            <span style="font-size:11px;color:var(--text-muted)">${p.jun_name ? `(${escHtml(p.jun_name)})` : ''} · ${escHtml(p.vol)}</span>${subExtra}
           </div>
           <div style="font-size:11px;color:var(--text-secondary)">
             ${p.county_names.length}県 · 四至${distCount}
@@ -1474,8 +1552,8 @@
       this.renderPrefectures();
       this.renderActiveRays(pref);
 
-      const counties = this.countiesByPref.get(pref.name) || [];
-      const lms = this.landmarksByPref.get(pref.name) || [];
+      const counties = this.countiesByPref.get(pref.id) || [];
+      const lms = this.landmarksByPref.get(pref.id) || [];
 
       const hasBreakdown = pref.song_zhu_households != null || pref.song_ke_households != null;
       const zhu = pref.song_zhu_households || 0;
@@ -1487,6 +1565,15 @@
       const songStr = tot > 0 ? `${fmtNum(tot)} 戸` : escHtml(pref.household_note || '記載なし');
 
       let html = '';
+
+      // 0. Special annotations (restoration, disambiguation, non-Song-control)
+      if (pref.disambig_note || pref.restoration_source || pref.non_song_control) {
+        html += `<div style="font-size:11.2px;background:rgba(184,125,30,0.10);border:1px solid rgba(184,125,30,0.3);border-radius:7px;padding:6px 9px;margin:0 0 8px;line-height:1.55;">`;
+        if (pref.disambig_note) html += `<div><strong>【同名別地注記】</strong>${escHtml(pref.disambig_note)}</div>`;
+        if (pref.restoration_source) html += `<div><strong>【原闕補完】</strong>四庫全書本原闕巻のため「${escHtml(pref.restoration_source)}」により収録。</div>`;
+        if (pref.non_song_control) html += `<div><strong>【支配領域注記】</strong>${escHtml(pref.non_song_control)}</div>`;
+        html += `</div>`;
+      }
 
       // 1. Households bar
       html += `<div class="hh-bar-wrap">
@@ -1539,11 +1626,15 @@
 
       // 4. Counties
       html += `<div class="section-subhead"><span>管轄県（旧領 ${pref.orig_counties_count ?? '—'} → 現領 ${pref.county_names.length} 県）</span></div>`;
-      html += `<div class="tag-cloud">`;
-      for (const cname of pref.county_names) {
-        html += `<span class="info-tag county-tag" data-cname="${escHtml(cname)}">${escHtml(cname)}</span>`;
+      if (pref.county_names.length) {
+        html += `<div class="tag-cloud">`;
+        for (const cname of pref.county_names) {
+          html += `<span class="info-tag county-tag" data-cname="${escHtml(cname)}">${escHtml(cname)}</span>`;
+        }
+        html += `</div>`;
+      } else {
+        html += `<div style="font-size:11.5px;color:var(--text-muted);padding:4px 2px;">${escHtml(pref.county_note || '原書に所属県記載なし')}</div>`;
       }
-      html += `</div>`;
 
       // 5. 四至八到
       if (pref.distances && pref.distances.length) {
@@ -1557,6 +1648,9 @@
           </div>`;
         }
         html += `</div>`;
+      } else if (pref.sizhi_note) {
+        html += `<div class="section-subhead"><span>四至八到</span></div>
+        <div style="font-size:11.5px;color:var(--text-muted);padding:4px 2px;">${escHtml(pref.sizhi_note)}</div>`;
       }
 
       // 6. Products (土産) & Customs (風俗) & Surnames (姓氏) & Figures (人物)
@@ -1636,7 +1730,7 @@
         this.flyToGeo(county.coord[0], county.coord[1], Math.max(this.camera.k, 14.0));
       }
 
-      const lms = (this.landmarksByPref.get(county.prefecture) || []).filter((l) => l.cnty === county.name);
+      const lms = (this.landmarksByPref.get(county._prefId || county.prefecture) || []).filter((l) => l.cnty === county.name);
       const introJa = county.intro_ja || county.intro || (this.textsLoaded ? '' : '解説データを読み込み中…');
       let html = `<div class="section-subhead"><span>県建置沿革（現代語和訳）</span></div>`;
       html += `<div style="font-size:12.5px;line-height:1.7;background:rgba(255,255,255,0.68);padding:9px 11px;border-radius:7px;border-left:3px solid var(--cobalt);">
@@ -1850,9 +1944,14 @@
 
     updateLegend() {
       const box = document.getElementById('map-key');
+      const m = this.data.meta || {};
+      const nPref = fmtNum(m.prefecture_count ?? this.data.prefectures.length);
+      const nCnty = fmtNum(m.county_count ?? this.data.counties.length);
+      const nLm = fmtNum(m.landmark_count ?? this.data.landmarks.length);
+      const kmPerLi = Number(m.calibrated_km_per_li || 0.3713).toFixed(3);
       if (this.displayMode === 'network') {
         box.innerHTML = `<div style="font-size:11.5px;padding:6px 10px;background:rgba(251,248,241,0.92);border-radius:8px;border:1px solid rgba(43,38,34,0.15);">
-          <strong>四至八到・里程ネットワーク凡例 (1宋里≈0.372km)</strong><br/>
+          <strong>四至八到・里程ネットワーク凡例（実測中央値 1宋里≈${kmPerLi}km・道路屈曲込）</strong><br/>
           <span style="color:#2e7357">━</span> 記載里数と実測距離が一致 (迂回比 0.7〜1.35)<br/>
           <span style="color:#2e5f85">━</span> 山岳・河川による長距離迂回路 (迂回比 &lt; 0.7)<br/>
           <span style="color:#b5452f">━</span> 伝写異同または直線短縮 (迂回比 &gt; 1.35)
@@ -1864,7 +1963,7 @@
         </div>`;
       } else if (this.displayMode === 'landmarks') {
         box.innerHTML = `<div style="font-size:11.5px;padding:6px 10px;background:rgba(251,248,241,0.92);border-radius:8px;border:1px solid rgba(43,38,34,0.15);">
-          <strong>山川・古跡NER分布 (6,934箇所)</strong>:
+          <strong>山川・古跡NER分布 (${nLm}箇所)</strong>:
           <span style="color:#6e5034">●山岳</span>
           <span style="color:#2b6a8c">●水系</span>
           <span style="color:#9e3d2b">●故城</span>
@@ -1873,10 +1972,11 @@
         </div>`;
       } else {
         box.innerHTML = `<div style="font-size:11.5px;padding:6px 10px;background:rgba(251,248,241,0.92);border-radius:8px;border:1px solid rgba(43,38,34,0.15);">
-          <span style="color:#b5452f">●</span> 三京（東京・西京・長安）
-          <span style="color:#3a322b;margin-left:6px;">●</span> 州府軍監 (387)
-          <span style="color:#2e5f85;margin-left:6px;">●</span> 所属県 (1,150)
-          <span style="color:#6e655c;margin-left:6px;">◆</span> 四夷 (${this.data.siyi.length})
+          <span style="color:#b5452f">●</span> 二京（東京開封府・西京河南府）
+          <span style="color:#b87d1e;margin-left:5px;">●</span> 旧都（長安・雍州）
+          <span style="color:#3a322b;margin-left:5px;">●</span> 州府軍監 (${nPref})
+          <span style="color:#2e5f85;margin-left:5px;">●</span> 所属県 (${nCnty})
+          <span style="color:#6e655c;margin-left:5px;">◆</span> 四夷 (${this.data.siyi.length})
         </div>`;
       }
     }

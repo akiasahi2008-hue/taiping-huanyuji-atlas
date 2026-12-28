@@ -166,6 +166,7 @@ VARIANT_NORM = str.maketrans(
         "桞": "柳",
         "逺": "遠",
         "徳": "德",
+        "𨛦": "郡",
     }
 )
 
@@ -450,7 +451,10 @@ def parse_all_volumes():
                 continue
             filtered_lines.append(l)
 
-        if not filtered_lines or any("（原闕）" in l or "（闕）" in l for l in filtered_lines[:3]):
+        if not filtered_lines or (
+            len(filtered_lines) <= 4
+            and any(l in ("（原闕）", "（闕）", "原闕", "闕") for l in filtered_lines)
+        ):
             continue
 
         # Volumes 172上..200 (四夷)
@@ -464,7 +468,7 @@ def parse_all_volumes():
                 if clean_l in ("四至", "四至八到"):
                     state_mode = "sizhi"
                     continue
-                if clean_l in ("土俗物産", "土俗物產", "土俗", "風俗", "物産"):
+                if clean_l in ("土俗物産", "土俗物產", "風俗物産", "風俗物產", "土俗", "風俗", "物産", "物產"):
                     state_mode = "customs"
                     continue
                 if len(clean_l) <= 10 and not any(k in clean_l for k in ["里", "曰", "云", "按", "至", "戸", "戶"]):
@@ -497,6 +501,9 @@ def parse_all_volumes():
             continue
 
         # Volumes 1..171: China Proper (十三道)
+        # Reset current_pref at the start of each volume except continuation volumes for 開封府/河南府/雍州
+        if vol_num not in (2, 5, 26, 27):
+            current_pref = None
         i = 0
         n = len(filtered_lines)
         section_mode = None
@@ -549,9 +556,10 @@ def parse_all_volumes():
                             if "改為惠州" in raw_p:
                                 raw_p = "惠州"
                             pref_name = norm_name(raw_p)
+                            raw_p_esc = re.escape(raw_p)
                             m_j = re.match(
-                                rf"^{re.escape(clean_l[:2])}([^\s　今理治禹貢春秋秦漢本古下立之也]{{2,4}}郡)",
-                                next_l,
+                                rf"^(?:{raw_p_esc}|{re.escape(pref_name)})([^\s　今理治禹貢春秋秦漢本古下立之也]{{1,4}}郡)",
+                                norm_name(next_l),
                             )
                             if m_j:
                                 jun_name = norm_name(m_j.group(1))
@@ -603,6 +611,8 @@ def parse_all_volumes():
                     if i + 1 < n:
                         c_line = re.sub(r"\{\{[^}]+\}\}", "", filtered_lines[i + 1])
                         c_line = re.sub(r"（[^）]*）", "", c_line)
+                        c_line = re.sub(r"(?:州境|府境|軍境|監境)$", "", c_line.strip())
+                        c_line = re.sub(r"[\s　]*[^\s　]{1,4}入[^\s　]{1,4}(?:州|府|軍|監)", "", c_line)
                         if len(c_line) < 120 and "境" not in c_line and "四至" not in c_line:
                             tokens = [norm_name(t) for t in re.split(r"[\s　]+", c_line) if t.strip()]
                             current_pref["county_names"].extend(
@@ -616,7 +626,20 @@ def parse_all_volumes():
                     section_mode = "jing"
                     i += 1
                     continue
-                if "四至八到" in clean_l and len(clean_l) <= 12:
+                if (
+                    ("四至八到" in clean_l or "四至入到" in clean_l or "圖經無八到" in clean_l)
+                    and len(clean_l) <= 12
+                ):
+                    section_mode = "sizhi"
+                    i += 1
+                    continue
+                if re.search(r"四至[八入]到$", clean_l) and len(clean_l) > 12:
+                    if section_mode == "jing":
+                        span = extract_boundary_span(clean_l)
+                        if span["east_west_li"]:
+                            current_pref["east_west_li"] = span["east_west_li"]
+                        if span["north_south_li"]:
+                            current_pref["north_south_li"] = span["north_south_li"]
                     section_mode = "sizhi"
                     i += 1
                     continue
