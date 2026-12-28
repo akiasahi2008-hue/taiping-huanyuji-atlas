@@ -273,7 +273,7 @@
       if (this._loadingTextsScript) return;
       this._loadingTextsScript = true;
       const s = document.createElement('script');
-      s.src = 'js/taiping_atlas_texts.js?v=20261228c';
+      s.src = 'js/taiping_atlas_texts.js?v=20261228d';
       s.async = true;
       document.body.appendChild(s);
     }
@@ -853,9 +853,11 @@
       const nLm = fmtNum(m.landmark_count ?? this.data.landmarks.length);
       const nEdge = fmtNum(m.distance_edge_count ?? this.data.edges.length);
       const nPrefEdge = fmtNum(m.pref_center_edge_count ?? this.data.edges.length);
+      const nPrefOnly = fmtNum(m.pref_center_only_edge_count ?? nPrefEdge);
+      const nCapEdge = fmtNum(m.capital_edge_count ?? 0);
       const nDistTot = fmtNum(m.total_distance_records ?? this.data.edges.length);
       const nSiyi = fmtNum(m.siyi_count ?? this.data.siyi.length);
-      const kmPerLi = Number(m.calibrated_km_per_li || 0.362);
+      const kmPerLi = Number(m.calibrated_km_per_li || 0.3559);
       const calN = fmtNum(m.calibration_edge_count || 0);
       const q25 = m.calibrated_q25 != null ? Number(m.calibrated_q25).toFixed(3) : '—';
       const q75 = m.calibrated_q75 != null ? Number(m.calibrated_q75).toFixed(3) : '—';
@@ -870,7 +872,7 @@
       setLbl(this.chkSiyi, `四夷諸国 (${nSiyi})`);
 
       const btnNet = document.querySelector('.mode-switch-btn[data-mode="network"]');
-      if (btnNet) btnNet.title = `『四至八到』治所間里程網（治所間${nPrefEdge}本／全描画${nEdge}本／原文抽出${nDistTot}件）と三辺測量誤差の可視化`;
+      if (btnNet) btnNet.title = `『四至八到』治所間里程網（近傍${nPrefOnly}本・都城${nCapEdge}本［表示専用］／全描画${nEdge}本／原文抽出${nDistTot}件）と三辺測量誤差の可視化`;
       const btnLm = document.querySelector('.mode-switch-btn[data-mode="landmarks"]');
       if (btnLm) btnLm.title = `固有表現抽出（NER）で抽出した${nLm}件の山川・故城・陵墓・祠廟・古跡マップ`;
 
@@ -887,7 +889,7 @@
       const mStat2 = document.getElementById('modal-stat-edge-val');
       if (mStat2) mStat2.textContent = `治所間 ${nPrefEdge} 本`;
       const mStat2Sub = document.getElementById('modal-stat-edge-sub');
-      if (mStat2Sub) mStat2Sub.textContent = `全描画${nEdge}／原文${nDistTot}件｜1宋里≈${kmPerLi.toFixed(4)}km（n=${calN}, Q25=${q25}–Q75=${q75}）`;
+      if (mStat2Sub) mStat2Sub.textContent = `近傍${nPrefOnly}・都城${nCapEdge}［表示専用］／全描画${nEdge}／原文${nDistTot}件｜1宋里≈${kmPerLi.toFixed(4)}km（近傍n=${calN}, Q25=${q25}–Q75=${q75}）`;
       const setCsvCount = (id, text) => {
         const el = document.getElementById(id);
         if (el) el.textContent = text;
@@ -900,7 +902,7 @@
       if (scaleLbl) {
         const liPer500 = Math.round(500 / kmPerLi);
         scaleLbl.textContent = `500 km (道里換算 約${liPer500.toLocaleString()}宋里)`;
-        scaleLbl.title = `治所間里程（n=${calN}本）の直線距離÷記載里数の実測中央値（1宋里≈${kmPerLi.toFixed(4)}km・Q25=${q25}〜Q75=${q75}・道路屈曲込）で換算。度量衡換算（約0.56km/里）とは異なる。`;
+        scaleLbl.title = `近傍の治所間里程（pref_center, n=${calN}本、都城長距離辺除く）の直線距離÷記載里数の実測中央値（1宋里≈${kmPerLi.toFixed(4)}km・Q25=${q25}〜Q75=${q75}・道路屈曲込）で換算。度量衡換算（約0.56km/里）とは異なる。`;
       }
     }
 
@@ -910,7 +912,7 @@
       const visualBoost = k > 1.0 ? Math.min(1.65, Math.pow(k, 0.24)) : 1.0;
       const invK = visualBoost / Math.max(1.0, k);
       this.svg.style.setProperty('--inv-k', invK.toFixed(5));
-      const kmPerLi = Number((this.data.meta && this.data.meta.calibrated_km_per_li) || 0.362);
+      const kmPerLi = Number((this.data.meta && this.data.meta.calibrated_km_per_li) || 0.3559);
       const rawKm = 500 / k;
       const kmPerScreen = rawKm >= 10 ? Math.round(rawKm) : Number(rawKm.toFixed(1));
       const liPerScreen = Math.round(rawKm / kmPerLi);
@@ -1079,7 +1081,7 @@
         let triHtml = '';
         for (const p of this.data.prefectures) {
           if (this.activeDaoId !== 'ALL' && p.dao_id !== this.activeDaoId) continue;
-          if (p._tx == null || p.trilateration_error_km < 5) continue;
+          if (!p.trilaterated || p._tx == null || p.trilateration_error_km == null || p.trilateration_error_km < 5) continue;
           triHtml += `<line class="trilat-line" x1="${p._sx.toFixed(1)}" y1="${p._sy.toFixed(1)}" x2="${p._tx.toFixed(1)}" y2="${p._ty.toFixed(1)}"/>`;
           triHtml += `<circle cx="${p._tx.toFixed(1)}" cy="${p._ty.toFixed(1)}" r="2.2" fill="#2e5f85" opacity="0.8" pointer-events="none"/>`;
         }
@@ -1650,15 +1652,17 @@
 
       // 2. Trilateration verification
       if (pref.trilaterated && pref.trilateration_error_km != null) {
+        const edgeCntInfo = pref.trilateration_edge_count ? `・双方向近傍辺${pref.trilateration_edge_count}本` : '';
         html += `<div style="font-size:11.5px;background:rgba(46,95,133,0.08);border:1px solid rgba(46,95,133,0.22);border-radius:7px;padding:6px 9px;margin:6px 0;">
           <strong>NetworkX 四至八到・三辺測量検証:</strong>
           推計座標 [${pref.trilaterated_coord[0]}, ${pref.trilaterated_coord[1]}]
-          （CHGIS基準点との偏差: <strong>${pref.trilateration_error_km} km</strong>）
+          （CHGIS基準点との偏差: <strong>${pref.trilateration_error_km} km</strong>${edgeCntInfo}）
         </div>`;
       } else {
+        const noteTxt = escHtml(pref.trilateration_note || '有効な近傍治所間里程が3本未満のため三辺測量対象外（基準座標を採用）');
         html += `<div style="font-size:11.5px;background:rgba(120,108,92,0.08);border:1px solid rgba(120,108,92,0.22);border-radius:7px;padding:6px 9px;margin:6px 0;">
           <strong>NetworkX 四至八到・三辺測量検証:</strong>
-          三辺測量対象外（有効な治所間里程不足のため基準座標を採用）
+          ${noteTxt}
         </div>`;
       }
 
@@ -2003,10 +2007,10 @@
       const nPref = fmtNum(m.prefecture_count ?? this.data.prefectures.length);
       const nCnty = fmtNum(m.county_count ?? this.data.counties.length);
       const nLm = fmtNum(m.landmark_count ?? this.data.landmarks.length);
-      const kmPerLi = Number(m.calibrated_km_per_li || 0.362).toFixed(3);
+      const kmPerLi = Number(m.calibrated_km_per_li || 0.3559).toFixed(3);
       if (this.displayMode === 'network') {
         box.innerHTML = `<div style="font-size:11.5px;padding:6px 10px;background:rgba(251,248,241,0.92);border-radius:8px;border:1px solid rgba(43,38,34,0.15);">
-          <strong>四至八到・治所間里程網凡例（実測中央値 1宋里≈${kmPerLi}km・道路屈曲込）</strong><br/>
+          <strong>四至八到・治所間里程網凡例（近傍較正 1宋里≈${kmPerLi}km・都城辺は表示専用）</strong><br/>
           <span style="color:#2e7357">━</span> 記載里数と実測距離が一致 (迂回比 0.7〜1.35)<br/>
           <span style="color:#2e5f85">━</span> 山岳・河川による長距離迂回路 (迂回比 &lt; 0.7)<br/>
           <span style="color:#b5452f">━</span> 伝写異同または直線短縮 (迂回比 &gt; 1.35)

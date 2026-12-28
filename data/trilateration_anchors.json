@@ -1,0 +1,4032 @@
+[
+  {
+    "id": "卷001_開封府",
+    "name": "開封府",
+    "dao_id": "henan",
+    "coord": [
+      114.35,
+      34.79
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷003_河南府",
+    "name": "河南府",
+    "dao_id": "henan",
+    "coord": [
+      112.45,
+      34.62
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷006_陝州",
+    "name": "陝州",
+    "dao_id": "henan",
+    "coord": [
+      111.24,
+      34.62
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷006_虢州",
+    "name": "虢州",
+    "dao_id": "henan",
+    "coord": [
+      111.16,
+      34.05
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷007_許州",
+    "name": "許州",
+    "dao_id": "henan",
+    "coord": [
+      113.74,
+      33.89
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷008_汝州",
+    "name": "汝州",
+    "dao_id": "henan",
+    "coord": [
+      112.96,
+      33.96
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷009_滑州",
+    "name": "滑州",
+    "dao_id": "henan",
+    "coord": [
+      114.75,
+      35.66
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷009_鄭州",
+    "name": "鄭州",
+    "dao_id": "henan",
+    "coord": [
+      113.56,
+      34.77
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷010_陳州",
+    "name": "陳州",
+    "dao_id": "henan",
+    "coord": [
+      114.83,
+      33.54
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷011_蔡州",
+    "name": "蔡州",
+    "dao_id": "henan",
+    "coord": [
+      114.3,
+      32.93
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷011_潁州",
+    "name": "潁州",
+    "dao_id": "henan",
+    "coord": [
+      115.69,
+      33.02
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷012_宋州",
+    "name": "宋州",
+    "dao_id": "henan",
+    "coord": [
+      115.67,
+      34.5
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷012_亳州",
+    "name": "亳州",
+    "dao_id": "henan",
+    "coord": [
+      115.95,
+      33.59
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷013_鄆州",
+    "name": "鄆州",
+    "dao_id": "henan",
+    "coord": [
+      116.29,
+      35.91
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷013_曹州",
+    "name": "曹州",
+    "dao_id": "henan",
+    "coord": [
+      115.38,
+      35.27
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷013_廣濟軍",
+    "name": "廣濟軍",
+    "dao_id": "henan",
+    "coord": [
+      115.57,
+      35.07
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷014_濮州",
+    "name": "濮州",
+    "dao_id": "henan",
+    "coord": [
+      115.56,
+      35.64
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷014_濟州",
+    "name": "濟州",
+    "dao_id": "henan",
+    "coord": [
+      116.01,
+      35.39
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷014_單州",
+    "name": "單州",
+    "dao_id": "henan",
+    "coord": [
+      116.08,
+      34.79
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷015_徐州",
+    "name": "徐州",
+    "dao_id": "henan",
+    "coord": [
+      117.05,
+      34.44
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷016_泗州",
+    "name": "泗州",
+    "dao_id": "henan",
+    "coord": [
+      118.45,
+      33.12
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷017_宿州",
+    "name": "宿州",
+    "dao_id": "henan",
+    "coord": [
+      117.39,
+      33.34
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷017_淮陽軍",
+    "name": "淮陽軍",
+    "dao_id": "henan",
+    "coord": [
+      117.96,
+      34.15
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷017_漣水軍",
+    "name": "漣水軍",
+    "dao_id": "henan",
+    "coord": [
+      119.26,
+      33.78
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷018_青州",
+    "name": "青州",
+    "dao_id": "henan",
+    "coord": [
+      118.48,
+      36.7
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷018_濰州",
+    "name": "濰州",
+    "dao_id": "henan",
+    "coord": [
+      119.1,
+      36.71
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷019_淄州",
+    "name": "淄州",
+    "dao_id": "henan",
+    "coord": [
+      117.76,
+      36.8
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷019_齊州",
+    "name": "齊州",
+    "dao_id": "henan",
+    "coord": [
+      117.0,
+      36.67
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷020_登州",
+    "name": "登州",
+    "dao_id": "henan",
+    "coord": [
+      120.87,
+      37.43
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷020_萊州",
+    "name": "萊州",
+    "dao_id": "henan",
+    "coord": [
+      119.94,
+      37.18
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷021_兗州",
+    "name": "兗州",
+    "dao_id": "henan",
+    "coord": [
+      116.83,
+      35.55
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷022_海州",
+    "name": "海州",
+    "dao_id": "henan",
+    "coord": [
+      119.02,
+      34.52
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷023_沂州",
+    "name": "沂州",
+    "dao_id": "henan",
+    "coord": [
+      118.2,
+      35.06
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷024_密州",
+    "name": "密州",
+    "dao_id": "henan",
+    "coord": [
+      119.48,
+      36.12
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷025_雍州",
+    "name": "雍州",
+    "dao_id": "guanxi",
+    "coord": [
+      108.94,
+      34.26
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷028_同州",
+    "name": "同州",
+    "dao_id": "guanxi",
+    "coord": [
+      109.94,
+      34.8
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷029_華州",
+    "name": "華州",
+    "dao_id": "guanxi",
+    "coord": [
+      109.57,
+      34.69
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷030_鳳翔府",
+    "name": "鳳翔府",
+    "dao_id": "guanxi",
+    "coord": [
+      107.39,
+      34.52
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷031_耀州",
+    "name": "耀州",
+    "dao_id": "guanxi",
+    "coord": [
+      109.01,
+      34.94
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷031_乾州",
+    "name": "乾州",
+    "dao_id": "guanxi",
+    "coord": [
+      108.24,
+      34.52
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷032_涇州",
+    "name": "涇州",
+    "dao_id": "guanxi",
+    "coord": [
+      107.43,
+      35.22
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷032_隴州",
+    "name": "隴州",
+    "dao_id": "guanxi",
+    "coord": [
+      106.86,
+      34.89
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷033_原州",
+    "name": "原州",
+    "dao_id": "guanxi",
+    "coord": [
+      106.28,
+      36.0
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷033_慶州",
+    "name": "慶州",
+    "dao_id": "guanxi",
+    "coord": [
+      107.88,
+      36.03
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷034_寧州",
+    "name": "寧州",
+    "dao_id": "guanxi",
+    "coord": [
+      107.92,
+      35.53
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷034_邠州",
+    "name": "邠州",
+    "dao_id": "guanxi",
+    "coord": [
+      108.08,
+      35.03
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷035_鄜州",
+    "name": "鄜州",
+    "dao_id": "guanxi",
+    "coord": [
+      109.32,
+      35.88
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷035_坊州",
+    "name": "坊州",
+    "dao_id": "guanxi",
+    "coord": [
+      109.09,
+      35.5
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷035_丹州",
+    "name": "丹州",
+    "dao_id": "guanxi",
+    "coord": [
+      110.3,
+      35.94
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷036_延州",
+    "name": "延州",
+    "dao_id": "guanxi",
+    "coord": [
+      109.67,
+      36.75
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷036_靈州",
+    "name": "靈州",
+    "dao_id": "guanxi",
+    "coord": [
+      106.2,
+      38.1
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷037_會州",
+    "name": "會州",
+    "dao_id": "guanxi",
+    "coord": [
+      104.69,
+      36.56
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷037_鹽州",
+    "name": "鹽州",
+    "dao_id": "guanxi",
+    "coord": [
+      107.6,
+      37.59
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷037_夏州",
+    "name": "夏州",
+    "dao_id": "guanxi",
+    "coord": [
+      108.79,
+      37.99
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷037_保安軍",
+    "name": "保安軍",
+    "dao_id": "guanxi",
+    "coord": [
+      108.76,
+      36.82
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷037_通遠軍",
+    "name": "通遠軍",
+    "dao_id": "guanxi",
+    "coord": [
+      107.31,
+      36.57
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷038_綏州",
+    "name": "綏州",
+    "dao_id": "guanxi",
+    "coord": [
+      110.26,
+      37.5
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷038_銀州",
+    "name": "銀州",
+    "dao_id": "guanxi",
+    "coord": [
+      109.9,
+      38.05
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷038_振武軍",
+    "name": "振武軍",
+    "dao_id": "guanxi",
+    "coord": [
+      111.82,
+      40.25
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷038_麟州",
+    "name": "麟州",
+    "dao_id": "guanxi",
+    "coord": [
+      110.5,
+      38.84
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷038_勝州",
+    "name": "勝州",
+    "dao_id": "guanxi",
+    "coord": [
+      111.19,
+      40.27
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷038_府州",
+    "name": "府州",
+    "dao_id": "guanxi",
+    "coord": [
+      111.07,
+      39.03
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷039_宥州",
+    "name": "宥州",
+    "dao_id": "guanxi",
+    "coord": [
+      107.98,
+      38.45
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷039_豐州",
+    "name": "豐州",
+    "dao_id": "guanxi",
+    "coord": [
+      108.25,
+      41.05
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷039_天德軍",
+    "name": "天德軍",
+    "dao_id": "guanxi",
+    "coord": [
+      108.68,
+      40.75
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷040_并州",
+    "name": "并州",
+    "dao_id": "hedong",
+    "coord": [
+      112.55,
+      37.87
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷041_汾州",
+    "name": "汾州",
+    "dao_id": "hedong",
+    "coord": [
+      112.07,
+      37.1
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷041_嵐州",
+    "name": "嵐州",
+    "dao_id": "hedong",
+    "coord": [
+      111.67,
+      38.42
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷042_石州",
+    "name": "石州",
+    "dao_id": "hedong",
+    "coord": [
+      111.13,
+      37.68
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷042_忻州",
+    "name": "忻州",
+    "dao_id": "hedong",
+    "coord": [
+      112.75,
+      38.42
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷042_憲州",
+    "name": "憲州",
+    "dao_id": "hedong",
+    "coord": [
+      111.95,
+      38.06
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷043_晉州",
+    "name": "晉州",
+    "dao_id": "hedong",
+    "coord": [
+      111.52,
+      36.09
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷044_澤州",
+    "name": "澤州",
+    "dao_id": "hedong",
+    "coord": [
+      112.85,
+      35.5
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷044_遼州",
+    "name": "遼州",
+    "dao_id": "hedong",
+    "coord": [
+      113.41,
+      37.03
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷045_潞州",
+    "name": "潞州",
+    "dao_id": "hedong",
+    "coord": [
+      113.11,
+      36.19
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷046_蒲州",
+    "name": "蒲州",
+    "dao_id": "hedong",
+    "coord": [
+      110.27,
+      34.82
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷046_解州",
+    "name": "解州",
+    "dao_id": "hedong",
+    "coord": [
+      110.95,
+      35.23
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷047_絳州",
+    "name": "絳州",
+    "dao_id": "hedong",
+    "coord": [
+      111.72,
+      35.52
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷048_慈州",
+    "name": "慈州",
+    "dao_id": "hedong",
+    "coord": [
+      110.88,
+      36
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷048_隰州",
+    "name": "隰州",
+    "dao_id": "hedong",
+    "coord": [
+      110.84,
+      36.7
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷049_代州",
+    "name": "代州",
+    "dao_id": "hedong",
+    "coord": [
+      113.04,
+      38.91
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷049_雲州",
+    "name": "雲州",
+    "dao_id": "hedong",
+    "coord": [
+      113.3,
+      40.09
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷050_威勝軍",
+    "name": "威勝軍",
+    "dao_id": "hedong",
+    "coord": [
+      112.69,
+      36.68
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷050_大通監",
+    "name": "大通監",
+    "dao_id": "hedong",
+    "coord": [
+      112.25,
+      37.5
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷050_平定軍",
+    "name": "平定軍",
+    "dao_id": "hedong",
+    "coord": [
+      113.63,
+      37.79
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷050_岢嵐軍",
+    "name": "岢嵐軍",
+    "dao_id": "hedong",
+    "coord": [
+      111.57,
+      38.7
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷050_火山軍",
+    "name": "火山軍",
+    "dao_id": "hedong",
+    "coord": [
+      111.2,
+      39.2
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷050_寧化軍",
+    "name": "寧化軍",
+    "dao_id": "hedong",
+    "coord": [
+      112.16,
+      38.75
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷051_蔚州",
+    "name": "蔚州",
+    "dao_id": "hedong",
+    "coord": [
+      114.48,
+      39.62
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷051_朔州",
+    "name": "朔州",
+    "dao_id": "hedong",
+    "coord": [
+      112.39,
+      39.33
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷052_孟州",
+    "name": "孟州",
+    "dao_id": "hebei",
+    "coord": [
+      112.78,
+      34.9
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷053_懷州",
+    "name": "懷州",
+    "dao_id": "hebei",
+    "coord": [
+      112.95,
+      35.09
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷054_魏州",
+    "name": "魏州",
+    "dao_id": "hebei",
+    "coord": [
+      115.15,
+      36.28
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷054_博州",
+    "name": "博州",
+    "dao_id": "hebei",
+    "coord": [
+      116.08,
+      36.61
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷055_相州",
+    "name": "相州",
+    "dao_id": "hebei",
+    "coord": [
+      114.35,
+      36.1
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷056_衛州",
+    "name": "衛州",
+    "dao_id": "hebei",
+    "coord": [
+      114.07,
+      35.42
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷056_磁州",
+    "name": "磁州",
+    "dao_id": "hebei",
+    "coord": [
+      114.25,
+      36.61
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷057_澶州",
+    "name": "澶州",
+    "dao_id": "hebei",
+    "coord": [
+      115.18,
+      35.79
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷057_德清軍",
+    "name": "德清軍",
+    "dao_id": "hebei",
+    "coord": [
+      115.05,
+      35.9
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷057_通利軍",
+    "name": "通利軍",
+    "dao_id": "hebei",
+    "coord": [
+      114.55,
+      35.67
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷058_洺州",
+    "name": "洺州",
+    "dao_id": "hebei",
+    "coord": [
+      114.96,
+      36.91
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷058_貝州",
+    "name": "貝州",
+    "dao_id": "hebei",
+    "coord": [
+      115.67,
+      37.07
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷059_邢州",
+    "name": "邢州",
+    "dao_id": "hebei",
+    "coord": [
+      114.5,
+      37.12
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷060_趙州",
+    "name": "趙州",
+    "dao_id": "hebei",
+    "coord": [
+      114.77,
+      37.75
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷060_祁州",
+    "name": "祁州",
+    "dao_id": "hebei",
+    "coord": [
+      115.07,
+      37.99
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷061_鎮州",
+    "name": "鎮州",
+    "dao_id": "hebei",
+    "coord": [
+      114.57,
+      38.14
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷062_定州",
+    "name": "定州",
+    "dao_id": "hebei",
+    "coord": [
+      114.88,
+      38.84
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷063_冀州",
+    "name": "冀州",
+    "dao_id": "hebei",
+    "coord": [
+      115.75,
+      37.58
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷063_深州",
+    "name": "深州",
+    "dao_id": "hebei",
+    "coord": [
+      115.62,
+      38.05
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷064_德州",
+    "name": "德州",
+    "dao_id": "hebei",
+    "coord": [
+      116.74,
+      37.29
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷064_棣州",
+    "name": "棣州",
+    "dao_id": "hebei",
+    "coord": [
+      117.39,
+      37.39
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷064_濱州",
+    "name": "濱州",
+    "dao_id": "hebei",
+    "coord": [
+      118.02,
+      37.38
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷065_滄州",
+    "name": "滄州",
+    "dao_id": "hebei",
+    "coord": [
+      116.86,
+      38.21
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷066_瀛州",
+    "name": "瀛州",
+    "dao_id": "hebei",
+    "coord": [
+      116.16,
+      38.41
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷066_莫州",
+    "name": "莫州",
+    "dao_id": "hebei",
+    "coord": [
+      116.23,
+      38.77
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷067_易州",
+    "name": "易州",
+    "dao_id": "hebei",
+    "coord": [
+      115.38,
+      39.46
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷067_雄州",
+    "name": "雄州",
+    "dao_id": "hebei",
+    "coord": [
+      116.21,
+      38.94
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷067_霸州",
+    "name": "霸州",
+    "dao_id": "hebei",
+    "coord": [
+      116.39,
+      39.12
+    ],
+    "source": "CHGIS/考証指定基準点"
+  },
+  {
+    "id": "卷068_保州",
+    "name": "保州",
+    "dao_id": "hebei",
+    "coord": [
+      115.48,
+      38.85
+    ],
+    "source": "CHGIS/考証指定基準点"
+  },
+  {
+    "id": "卷068_定遠軍",
+    "name": "定遠軍",
+    "dao_id": "hebei",
+    "coord": [
+      116.43,
+      37.89
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷068_乾寧軍",
+    "name": "乾寧軍",
+    "dao_id": "hebei",
+    "coord": [
+      116.8,
+      38.56
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷068_破鹵軍",
+    "name": "破鹵軍",
+    "dao_id": "hebei",
+    "coord": [
+      116.38,
+      39.02
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷068_威鹵軍",
+    "name": "威鹵軍",
+    "dao_id": "hebei",
+    "coord": [
+      115.65,
+      39.04
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷068_平塞軍",
+    "name": "平塞軍",
+    "dao_id": "hebei",
+    "coord": [
+      115.32,
+      39.0
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷069_幽州",
+    "name": "幽州",
+    "dao_id": "hebei",
+    "coord": [
+      116.39,
+      39.9
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷070_涿州",
+    "name": "涿州",
+    "dao_id": "hebei",
+    "coord": [
+      116.07,
+      39.34
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷070_薊州",
+    "name": "薊州",
+    "dao_id": "hebei",
+    "coord": [
+      117.73,
+      39.92
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷070_平州",
+    "name": "平州",
+    "dao_id": "hebei",
+    "coord": [
+      119.13,
+      39.88
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷071_媯州",
+    "name": "媯州",
+    "dao_id": "hebei",
+    "coord": [
+      115.52,
+      40.4
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷071_營州",
+    "name": "營州",
+    "dao_id": "hebei",
+    "coord": [
+      120.45,
+      41.57
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷071_檀州",
+    "name": "檀州",
+    "dao_id": "hebei",
+    "coord": [
+      116.84,
+      40.37
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷071_燕州",
+    "name": "燕州",
+    "dao_id": "hebei",
+    "coord": [
+      116.25,
+      40.22
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷071_威州",
+    "name": "威州",
+    "dao_id": "hebei",
+    "coord": [
+      114.07,
+      38.02
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷071_慎州",
+    "name": "慎州",
+    "dao_id": "hebei",
+    "coord": [
+      116.6,
+      39.95
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷071_思順州",
+    "name": "思順州",
+    "dao_id": "hebei",
+    "coord": [
+      116.5,
+      40.1
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷071_歸順州",
+    "name": "歸順州",
+    "dao_id": "hebei",
+    "coord": [
+      116.65,
+      40.13
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷071_玄州",
+    "name": "玄州",
+    "dao_id": "hebei",
+    "coord": [
+      116.95,
+      40.15
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷071_崇州",
+    "name": "崇州",
+    "dao_id": "hebei",
+    "coord": [
+      123.61,
+      42
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷071_崇賓州",
+    "name": "崇賓州",
+    "dao_id": "hebei",
+    "coord": [
+      117.1,
+      40.05
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷071_師州",
+    "name": "師州",
+    "dao_id": "hebei",
+    "coord": [
+      116.3,
+      39.7
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷071_鮮州",
+    "name": "鮮州",
+    "dao_id": "hebei",
+    "coord": [
+      117.3,
+      39.95
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷071_帶州",
+    "name": "帶州",
+    "dao_id": "hebei",
+    "coord": [
+      116.75,
+      39.85
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷071_黎州",
+    "name": "黎州",
+    "dao_id": "hebei",
+    "coord": [
+      120.72,
+      41.48
+    ],
+    "source": "CHGIS/考証指定基準点"
+  },
+  {
+    "id": "卷071_沃州",
+    "name": "沃州",
+    "dao_id": "hebei",
+    "coord": [
+      114.64,
+      37.59
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷071_昌州",
+    "name": "昌州",
+    "dao_id": "hebei",
+    "coord": [
+      120.18,
+      41.7
+    ],
+    "source": "CHGIS/考証指定基準点"
+  },
+  {
+    "id": "卷071_瑞州",
+    "name": "瑞州",
+    "dao_id": "hebei",
+    "coord": [
+      120.08,
+      40.3
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷071_信州",
+    "name": "信州",
+    "dao_id": "hebei",
+    "coord": [
+      123.35,
+      42.75
+    ],
+    "source": "CHGIS/考証指定基準点"
+  },
+  {
+    "id": "卷071_青山州",
+    "name": "青山州",
+    "dao_id": "hebei",
+    "coord": [
+      117.5,
+      40.2
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷071_安東都護府",
+    "name": "安東都護府",
+    "dao_id": "hebei",
+    "coord": [
+      123.17,
+      41.27
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷072_益州",
+    "name": "益州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      104.07,
+      30.67
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷073_彭州",
+    "name": "彭州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      103.94,
+      30.99
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷073_漢州",
+    "name": "漢州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      104.28,
+      30.98
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷073_永康軍",
+    "name": "永康軍",
+    "dao_id": "jiannan_w",
+    "coord": [
+      103.62,
+      31.0
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷074_眉州",
+    "name": "眉州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      103.6,
+      30.02
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷074_嘉州",
+    "name": "嘉州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      103.77,
+      29.55
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷075_邛州",
+    "name": "邛州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      103.44,
+      30.48
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷075_蜀州",
+    "name": "蜀州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      103.67,
+      30.63
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷076_簡州",
+    "name": "簡州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      104.55,
+      30.39
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷076_資州",
+    "name": "資州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      104.85,
+      29.76
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷076_懷安軍",
+    "name": "懷安軍",
+    "dao_id": "jiannan_w",
+    "coord": [
+      104.43,
+      30.72
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷077_黎州",
+    "name": "黎州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      102.65,
+      29.35
+    ],
+    "source": "CHGIS/考証指定基準点"
+  },
+  {
+    "id": "卷077_雅州",
+    "name": "雅州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      103.01,
+      29.98
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷078_茂州",
+    "name": "茂州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      103.85,
+      31.68
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷078_翼州",
+    "name": "翼州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      103.68,
+      32.04
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷078_維州",
+    "name": "維州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      103.17,
+      31.44
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷079_戎州",
+    "name": "戎州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      104.64,
+      28.75
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷080_霸州",
+    "name": "霸州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      103.35,
+      31.7
+    ],
+    "source": "CHGIS/考証指定基準点"
+  },
+  {
+    "id": "卷080_拓州",
+    "name": "拓州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      102.95,
+      32.1
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷080_恭州",
+    "name": "恭州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      102.75,
+      31.9
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷080_嶲州",
+    "name": "嶲州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      102.26,
+      27.89
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷080_保州",
+    "name": "保州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      103.45,
+      31.55
+    ],
+    "source": "CHGIS/考証指定基準点"
+  },
+  {
+    "id": "卷080_真州",
+    "name": "真州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      103.25,
+      31.65
+    ],
+    "source": "CHGIS/考証指定基準点"
+  },
+  {
+    "id": "卷081_松州",
+    "name": "松州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      103.6,
+      32.64
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷081_濶州",
+    "name": "濶州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      103.3,
+      32.5
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷081_當州",
+    "name": "當州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      102.9,
+      32.25
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷081_悉州",
+    "name": "悉州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      103.35,
+      31.95
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷081_静州",
+    "name": "静州",
+    "dao_id": "jiannan_w",
+    "coord": [
+      103.05,
+      31.85
+    ],
+    "source": "CHGIS/考証指定基準点"
+  },
+  {
+    "id": "卷082_梓州",
+    "name": "梓州",
+    "dao_id": "jiannan_e",
+    "coord": [
+      105.09,
+      31.1
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷083_綿州",
+    "name": "綿州",
+    "dao_id": "jiannan_e",
+    "coord": [
+      104.72,
+      31.55
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷084_劍州",
+    "name": "劍州",
+    "dao_id": "jiannan_e",
+    "coord": [
+      105.47,
+      32.03
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷084_龍州",
+    "name": "龍州",
+    "dao_id": "jiannan_e",
+    "coord": [
+      104.53,
+      32.41
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷085_陵州",
+    "name": "陵州",
+    "dao_id": "jiannan_e",
+    "coord": [
+      104.14,
+      30.0
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷085_陵井監",
+    "name": "陵井監",
+    "dao_id": "jiannan_e",
+    "coord": [
+      104.16,
+      29.98
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷085_榮州",
+    "name": "榮州",
+    "dao_id": "jiannan_e",
+    "coord": [
+      104.42,
+      29.46
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷086_果州",
+    "name": "果州",
+    "dao_id": "jiannan_e",
+    "coord": [
+      106.08,
+      30.8
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷086_閬州",
+    "name": "閬州",
+    "dao_id": "jiannan_e",
+    "coord": [
+      105.97,
+      31.56
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷087_遂州",
+    "name": "遂州",
+    "dao_id": "jiannan_e",
+    "coord": [
+      105.59,
+      30.53
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷087_普州",
+    "name": "普州",
+    "dao_id": "jiannan_e",
+    "coord": [
+      105.33,
+      30.1
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷088_瀘州",
+    "name": "瀘州",
+    "dao_id": "jiannan_e",
+    "coord": [
+      105.44,
+      28.87
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷088_富順監",
+    "name": "富順監",
+    "dao_id": "jiannan_e",
+    "coord": [
+      104.98,
+      29.18
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷088_昌州",
+    "name": "昌州",
+    "dao_id": "jiannan_e",
+    "coord": [
+      105.71,
+      29.7
+    ],
+    "source": "CHGIS/考証指定基準点"
+  },
+  {
+    "id": "卷089_潤州",
+    "name": "潤州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      119.56,
+      31.92
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷090_昇州",
+    "name": "昇州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      118.78,
+      32.04
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷091_蘇州",
+    "name": "蘇州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      120.94,
+      31.43
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷092_常州",
+    "name": "常州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      120.1,
+      31.6
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷092_江陰軍",
+    "name": "江陰軍",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      120.29,
+      31.92
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷093_杭州",
+    "name": "杭州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      119.51,
+      30.16
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷094_湖州",
+    "name": "湖州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      119.99,
+      30.81
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷095_睦州",
+    "name": "睦州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      119.17,
+      29.59
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷095_秀州",
+    "name": "秀州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      121.08,
+      30.84
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷096_越州",
+    "name": "越州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      120.58,
+      29.76
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷097_衢州",
+    "name": "衢州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      118.85,
+      28.89
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷097_婺州",
+    "name": "婺州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      120.01,
+      29.23
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷098_明州",
+    "name": "明州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      121.6,
+      29.81
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷098_台州",
+    "name": "台州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      121.1,
+      28.92
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷099_溫州",
+    "name": "溫州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      120.43,
+      27.9
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷099_處州",
+    "name": "處州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      119.56,
+      28.21
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷100_福州",
+    "name": "福州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      119.12,
+      26.38
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷100_南劍州",
+    "name": "南劍州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      118.07,
+      26.32
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷101_建州",
+    "name": "建州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      118.24,
+      27.48
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷101_邵武軍",
+    "name": "邵武軍",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      117.4,
+      27.24
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷101_龍焙監",
+    "name": "龍焙監",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      118.33,
+      27.03
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷102_泉州",
+    "name": "泉州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      118.13,
+      25.22
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷102_漳州",
+    "name": "漳州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      117.49,
+      24.73
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷102_汀州",
+    "name": "汀州",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      116.52,
+      25.54
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷102_興化軍",
+    "name": "興化軍",
+    "dao_id": "jiangnan_e",
+    "coord": [
+      118.8,
+      25.42
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷103_宣州",
+    "name": "宣州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      118.76,
+      30.94
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷104_歙州",
+    "name": "歙州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      118.08,
+      29.67
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷105_太平州",
+    "name": "太平州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      118.56,
+      31.36
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷105_池州",
+    "name": "池州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      117.44,
+      30.34
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷106_洪州",
+    "name": "洪州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      115.6,
+      28.67
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷106_筠州",
+    "name": "筠州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      115,
+      28.36
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷107_饒州",
+    "name": "饒州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      117.24,
+      29.01
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷107_信州",
+    "name": "信州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      117.97,
+      28.45
+    ],
+    "source": "CHGIS/考証指定基準点"
+  },
+  {
+    "id": "卷108_䖍州",
+    "name": "䖍州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      115.05,
+      25.81
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷109_袁州",
+    "name": "袁州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      114.39,
+      27.8
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷109_吉州",
+    "name": "吉州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      114.79,
+      26.79
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷110_撫州",
+    "name": "撫州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      116.24,
+      27.72
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷110_建昌軍",
+    "name": "建昌軍",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      116.65,
+      27.13
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷111_江州",
+    "name": "江州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      116,
+      29.66
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷111_南康軍",
+    "name": "南康軍",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      115.71,
+      29.18
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷112_鄂州",
+    "name": "鄂州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      114.09,
+      29.82
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷113_岳州",
+    "name": "岳州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      113.09,
+      29.37
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷113_興國軍",
+    "name": "興國軍",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      115.22,
+      29.83
+    ],
+    "source": "CHGIS/考証指定基準点"
+  },
+  {
+    "id": "卷114_潭州",
+    "name": "潭州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      112.98,
+      28.2
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷115_衡州",
+    "name": "衡州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      112.61,
+      26.89
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷115_邵州",
+    "name": "邵州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      111.47,
+      27.24
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷116_道州",
+    "name": "道州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      111.6,
+      25.53
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷116_永州",
+    "name": "永州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      111.61,
+      26.21
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷116_全州",
+    "name": "全州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      111.07,
+      25.93
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷117_郴州",
+    "name": "郴州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      113.01,
+      25.77
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷117_連州",
+    "name": "連州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      112.38,
+      24.78
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷117_桂陽監",
+    "name": "桂陽監",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      112.73,
+      25.75
+    ],
+    "source": "CHGIS/考証指定基準点"
+  },
+  {
+    "id": "卷118_澧州",
+    "name": "澧州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      111.75,
+      29.64
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷118_朗州",
+    "name": "朗州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      111.69,
+      29.03
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷119_辰州",
+    "name": "辰州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      110.39,
+      28.45
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷120_涪州",
+    "name": "涪州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      107.39,
+      29.7
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷120_黔州",
+    "name": "黔州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      108.16,
+      29.3
+    ],
+    "source": "CHGIS/考証指定基準点"
+  },
+  {
+    "id": "卷121_夷州",
+    "name": "夷州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      107.19,
+      27.95
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷121_播州",
+    "name": "播州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      106.93,
+      27.7
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷121_費州",
+    "name": "費州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      108.25,
+      28.32
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷122_思州",
+    "name": "思州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      108.55,
+      28.55
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷122_南州",
+    "name": "南州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      106.68,
+      28.98
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷122_西高州",
+    "name": "西高州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      106.9,
+      28.6
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷122_溱州",
+    "name": "溱州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      106.75,
+      28.75
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷122_牂州",
+    "name": "牂州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      107.5,
+      27.05
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷122_沅州",
+    "name": "沅州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      109.56,
+      26.91
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷122_獎州",
+    "name": "獎州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      109.2,
+      27.35
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷122_業州",
+    "name": "業州",
+    "dao_id": "jiangnan_w",
+    "coord": [
+      109.18,
+      27.45
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷123_揚州",
+    "name": "揚州",
+    "dao_id": "huainan",
+    "coord": [
+      119.37,
+      32.54
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷124_和州",
+    "name": "和州",
+    "dao_id": "huainan",
+    "coord": [
+      118.15,
+      31.62
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷124_楚州",
+    "name": "楚州",
+    "dao_id": "huainan",
+    "coord": [
+      119.5,
+      33.47
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷124_鹽城監",
+    "name": "鹽城監",
+    "dao_id": "huainan",
+    "coord": [
+      120.15,
+      33.38
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷125_舒州",
+    "name": "舒州",
+    "dao_id": "huainan",
+    "coord": [
+      116.56,
+      30.55
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷126_廬州",
+    "name": "廬州",
+    "dao_id": "huainan",
+    "coord": [
+      117.14,
+      31.71
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷127_蘄州",
+    "name": "蘄州",
+    "dao_id": "huainan",
+    "coord": [
+      115.46,
+      30.49
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷127_光州",
+    "name": "光州",
+    "dao_id": "huainan",
+    "coord": [
+      115.24,
+      31.94
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷128_滁州",
+    "name": "滁州",
+    "dao_id": "huainan",
+    "coord": [
+      118.28,
+      32.35
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷128_濠州",
+    "name": "濠州",
+    "dao_id": "huainan",
+    "coord": [
+      117.52,
+      32.71
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷129_壽州",
+    "name": "壽州",
+    "dao_id": "huainan",
+    "coord": [
+      116.39,
+      31.95
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷130_泰州",
+    "name": "泰州",
+    "dao_id": "huainan",
+    "coord": [
+      120.29,
+      32.61
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷130_通州",
+    "name": "通州",
+    "dao_id": "huainan",
+    "coord": [
+      121.24,
+      32.01
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷130_海陵監",
+    "name": "海陵監",
+    "dao_id": "huainan",
+    "coord": [
+      120.57,
+      32.39
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷130_高郵軍",
+    "name": "高郵軍",
+    "dao_id": "huainan",
+    "coord": [
+      119.45,
+      32.78
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷130_天長軍",
+    "name": "天長軍",
+    "dao_id": "huainan",
+    "coord": [
+      119.0,
+      32.69
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷131_黄州",
+    "name": "黄州",
+    "dao_id": "huainan",
+    "coord": [
+      114.78,
+      31.04
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷131_漢陽軍",
+    "name": "漢陽軍",
+    "dao_id": "huainan",
+    "coord": [
+      114.27,
+      30.55
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷132_安州",
+    "name": "安州",
+    "dao_id": "huainan",
+    "coord": [
+      113.78,
+      31.39
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷132_信陽軍",
+    "name": "信陽軍",
+    "dao_id": "huainan",
+    "coord": [
+      114.09,
+      32.13
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷133_興元府",
+    "name": "興元府",
+    "dao_id": "shannan_w",
+    "coord": [
+      107.03,
+      33.07
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷134_鳳州",
+    "name": "鳳州",
+    "dao_id": "shannan_w",
+    "coord": [
+      106.52,
+      33.91
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷134_開寶監",
+    "name": "開寶監",
+    "dao_id": "shannan_w",
+    "coord": [
+      106.45,
+      33.85
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷134_文州",
+    "name": "文州",
+    "dao_id": "shannan_w",
+    "coord": [
+      104.68,
+      32.94
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷135_興州",
+    "name": "興州",
+    "dao_id": "shannan_w",
+    "coord": [
+      106.15,
+      33.33
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷135_利州",
+    "name": "利州",
+    "dao_id": "shannan_w",
+    "coord": [
+      105.82,
+      32.43
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷136_合州",
+    "name": "合州",
+    "dao_id": "shannan_w",
+    "coord": [
+      106.28,
+      29.97
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷136_渝州",
+    "name": "渝州",
+    "dao_id": "shannan_w",
+    "coord": [
+      106.55,
+      29.56
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷137_開州",
+    "name": "開州",
+    "dao_id": "shannan_w",
+    "coord": [
+      108.41,
+      31.16
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷137_達州",
+    "name": "達州",
+    "dao_id": "shannan_w",
+    "coord": [
+      107.5,
+      31.21
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷138_洋州",
+    "name": "洋州",
+    "dao_id": "shannan_w",
+    "coord": [
+      107.55,
+      33.22
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷138_渠州",
+    "name": "渠州",
+    "dao_id": "shannan_w",
+    "coord": [
+      106.97,
+      30.84
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷138_廣安軍",
+    "name": "廣安軍",
+    "dao_id": "shannan_w",
+    "coord": [
+      106.63,
+      30.46
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷139_巴州",
+    "name": "巴州",
+    "dao_id": "shannan_w",
+    "coord": [
+      106.75,
+      31.86
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷139_蓬州",
+    "name": "蓬州",
+    "dao_id": "shannan_w",
+    "coord": [
+      106.41,
+      31.05
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷140_集州",
+    "name": "集州",
+    "dao_id": "shannan_w",
+    "coord": [
+      106.83,
+      32.35
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷140_壁州",
+    "name": "壁州",
+    "dao_id": "shannan_w",
+    "coord": [
+      107.24,
+      31.95
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷141_金州",
+    "name": "金州",
+    "dao_id": "shannan_w",
+    "coord": [
+      109.03,
+      32.69
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷141_商州",
+    "name": "商州",
+    "dao_id": "shannan_w",
+    "coord": [
+      109.84,
+      33.72
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷142_鄧州",
+    "name": "鄧州",
+    "dao_id": "shannan_e",
+    "coord": [
+      111.96,
+      33.08
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷142_唐州",
+    "name": "唐州",
+    "dao_id": "shannan_e",
+    "coord": [
+      113.15,
+      32.7
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷143_均州",
+    "name": "均州",
+    "dao_id": "shannan_e",
+    "coord": [
+      110.8,
+      32.74
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷143_房州",
+    "name": "房州",
+    "dao_id": "shannan_e",
+    "coord": [
+      110.4,
+      32.03
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷144_隨州",
+    "name": "隨州",
+    "dao_id": "shannan_e",
+    "coord": [
+      113.09,
+      31.83
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷144_郢州",
+    "name": "郢州",
+    "dao_id": "shannan_e",
+    "coord": [
+      112.88,
+      31.12
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷144_復州",
+    "name": "復州",
+    "dao_id": "shannan_e",
+    "coord": [
+      113.35,
+      30.32
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷145_襄州",
+    "name": "襄州",
+    "dao_id": "shannan_e",
+    "coord": [
+      112.02,
+      31.86
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷145_光化軍",
+    "name": "光化軍",
+    "dao_id": "shannan_e",
+    "coord": [
+      111.67,
+      32.39
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷146_荊州",
+    "name": "荊州",
+    "dao_id": "shannan_e",
+    "coord": [
+      112.19,
+      30.35
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷146_荊門軍",
+    "name": "荊門軍",
+    "dao_id": "shannan_e",
+    "coord": [
+      112.2,
+      31.03
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷147_峽州",
+    "name": "峽州",
+    "dao_id": "shannan_e",
+    "coord": [
+      111.28,
+      30.8
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷148_夔州",
+    "name": "夔州",
+    "dao_id": "shannan_e",
+    "coord": [
+      109.53,
+      31.05
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷148_大寧監",
+    "name": "大寧監",
+    "dao_id": "shannan_e",
+    "coord": [
+      109.6,
+      31.4
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷148_歸州",
+    "name": "歸州",
+    "dao_id": "shannan_e",
+    "coord": [
+      110.52,
+      30.93
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷149_萬州",
+    "name": "萬州",
+    "dao_id": "shannan_e",
+    "coord": [
+      108.41,
+      30.81
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷149_忠州",
+    "name": "忠州",
+    "dao_id": "shannan_e",
+    "coord": [
+      107.68,
+      30.22
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷149_梁山軍",
+    "name": "梁山軍",
+    "dao_id": "shannan_e",
+    "coord": [
+      107.8,
+      30.67
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷150_秦州",
+    "name": "秦州",
+    "dao_id": "longyou",
+    "coord": [
+      105.2,
+      35.56
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷150_成州",
+    "name": "成州",
+    "dao_id": "longyou",
+    "coord": [
+      105.73,
+      33.74
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷150_儀州",
+    "name": "儀州",
+    "dao_id": "longyou",
+    "coord": [
+      106.65,
+      35.22
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷150_太平監",
+    "name": "太平監",
+    "dao_id": "longyou",
+    "coord": [
+      105.72,
+      34.58
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷151_渭州",
+    "name": "渭州",
+    "dao_id": "longyou",
+    "coord": [
+      106.67,
+      35.54
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷151_鄯州",
+    "name": "鄯州",
+    "dao_id": "longyou",
+    "coord": [
+      102.4,
+      36.48
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷151_蘭州",
+    "name": "蘭州",
+    "dao_id": "longyou",
+    "coord": [
+      104.03,
+      36.02
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷152_涼州",
+    "name": "涼州",
+    "dao_id": "longyou",
+    "coord": [
+      102.87,
+      37.72
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷152_甘州",
+    "name": "甘州",
+    "dao_id": "longyou",
+    "coord": [
+      100.27,
+      39
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷152_肅州",
+    "name": "肅州",
+    "dao_id": "longyou",
+    "coord": [
+      98.5,
+      39.74
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷153_沙州",
+    "name": "沙州",
+    "dao_id": "longyou",
+    "coord": [
+      94.66,
+      40.14
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷153_瓜州",
+    "name": "瓜州",
+    "dao_id": "longyou",
+    "coord": [
+      95.78,
+      40.52
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷153_伊州",
+    "name": "伊州",
+    "dao_id": "longyou",
+    "coord": [
+      93.51,
+      42.83
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷154_河州",
+    "name": "河州",
+    "dao_id": "longyou",
+    "coord": [
+      103.21,
+      35.6
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷154_階州",
+    "name": "階州",
+    "dao_id": "longyou",
+    "coord": [
+      105.25,
+      33.32
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷154_洮州",
+    "name": "洮州",
+    "dao_id": "longyou",
+    "coord": [
+      103.37,
+      34.62
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷155_岷州",
+    "name": "岷州",
+    "dao_id": "longyou",
+    "coord": [
+      104.04,
+      34.43
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷155_廓州",
+    "name": "廓州",
+    "dao_id": "longyou",
+    "coord": [
+      102.15,
+      36.05
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷155_疊州",
+    "name": "疊州",
+    "dao_id": "longyou",
+    "coord": [
+      103.22,
+      34.06
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷155_宕州",
+    "name": "宕州",
+    "dao_id": "longyou",
+    "coord": [
+      104.39,
+      34.05
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷156_西州",
+    "name": "西州",
+    "dao_id": "longyou",
+    "coord": [
+      89.19,
+      42.95
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷156_庭州",
+    "name": "庭州",
+    "dao_id": "longyou",
+    "coord": [
+      89.17,
+      44.0
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷156_瀚海軍",
+    "name": "瀚海軍",
+    "dao_id": "longyou",
+    "coord": [
+      89.18,
+      44.02
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷156_天山軍",
+    "name": "天山軍",
+    "dao_id": "longyou",
+    "coord": [
+      93.5,
+      42.82
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷156_伊吾軍",
+    "name": "伊吾軍",
+    "dao_id": "longyou",
+    "coord": [
+      93.1,
+      43.6
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷156_安西大都護府",
+    "name": "安西大都護府",
+    "dao_id": "longyou",
+    "coord": [
+      82.96,
+      41.72
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷157_廣州",
+    "name": "廣州",
+    "dao_id": "lingnan",
+    "coord": [
+      113.26,
+      23.13
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷158_潮州",
+    "name": "潮州",
+    "dao_id": "lingnan",
+    "coord": [
+      116.5,
+      23.8
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷158_恩州",
+    "name": "恩州",
+    "dao_id": "lingnan",
+    "coord": [
+      112.06,
+      22.01
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷158_春州",
+    "name": "春州",
+    "dao_id": "lingnan",
+    "coord": [
+      111.7,
+      22.26
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷158_藤州",
+    "name": "藤州",
+    "dao_id": "lingnan",
+    "coord": [
+      110.91,
+      23.37
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷158_龔州",
+    "name": "龔州",
+    "dao_id": "lingnan",
+    "coord": [
+      110.49,
+      23.54
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷159_韶州",
+    "name": "韶州",
+    "dao_id": "lingnan",
+    "coord": [
+      113.45,
+      24.81
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷159_端州",
+    "name": "端州",
+    "dao_id": "lingnan",
+    "coord": [
+      112.51,
+      23.01
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷159_循州",
+    "name": "循州",
+    "dao_id": "lingnan",
+    "coord": [
+      115.56,
+      24.02
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷160_惠州",
+    "name": "惠州",
+    "dao_id": "lingnan",
+    "coord": [
+      114.41,
+      23.11
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷160_梅州",
+    "name": "梅州",
+    "dao_id": "lingnan",
+    "coord": [
+      116.1,
+      24.39
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷160_英州",
+    "name": "英州",
+    "dao_id": "lingnan",
+    "coord": [
+      113.39,
+      24.19
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷160_南雄州",
+    "name": "南雄州",
+    "dao_id": "lingnan",
+    "coord": [
+      114.18,
+      24.99
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷161_賀州",
+    "name": "賀州",
+    "dao_id": "lingnan",
+    "coord": [
+      111.69,
+      24.3
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷161_高州",
+    "name": "高州",
+    "dao_id": "lingnan",
+    "coord": [
+      111.03,
+      21.81
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷162_桂州",
+    "name": "桂州",
+    "dao_id": "lingnan",
+    "coord": [
+      110.29,
+      25.27
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷163_南儀州",
+    "name": "南儀州",
+    "dao_id": "lingnan",
+    "coord": [
+      110.99,
+      22.92
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷163_竇州",
+    "name": "竇州",
+    "dao_id": "lingnan",
+    "coord": [
+      110.97,
+      22.38
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷163_昭州",
+    "name": "昭州",
+    "dao_id": "lingnan",
+    "coord": [
+      110.89,
+      24.47
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷163_蒙州",
+    "name": "蒙州",
+    "dao_id": "lingnan",
+    "coord": [
+      110.52,
+      24.2
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷163_潯州",
+    "name": "潯州",
+    "dao_id": "lingnan",
+    "coord": [
+      110.08,
+      23.39
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷164_康州",
+    "name": "康州",
+    "dao_id": "lingnan",
+    "coord": [
+      111.69,
+      22.88
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷164_封州",
+    "name": "封州",
+    "dao_id": "lingnan",
+    "coord": [
+      111.71,
+      23.57
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷164_梧州",
+    "name": "梧州",
+    "dao_id": "lingnan",
+    "coord": [
+      111.28,
+      23.48
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷165_鬱林州",
+    "name": "鬱林州",
+    "dao_id": "lingnan",
+    "coord": [
+      109.99,
+      22.35
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷165_賓州",
+    "name": "賓州",
+    "dao_id": "lingnan",
+    "coord": [
+      108.81,
+      23.22
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷165_澄州",
+    "name": "澄州",
+    "dao_id": "lingnan",
+    "coord": [
+      108.15,
+      23.5
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷165_象州",
+    "name": "象州",
+    "dao_id": "lingnan",
+    "coord": [
+      109.51,
+      23.72
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷166_融州",
+    "name": "融州",
+    "dao_id": "lingnan",
+    "coord": [
+      109.11,
+      25.35
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷166_邕州",
+    "name": "邕州",
+    "dao_id": "lingnan",
+    "coord": [
+      108.32,
+      22.82
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷166_貴州",
+    "name": "貴州",
+    "dao_id": "lingnan",
+    "coord": [
+      109.59,
+      23.06
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷166_橫州",
+    "name": "橫州",
+    "dao_id": "lingnan",
+    "coord": [
+      109.26,
+      22.68
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷166_田州",
+    "name": "田州",
+    "dao_id": "lingnan",
+    "coord": [
+      106.95,
+      23.62
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷166_山州",
+    "name": "山州",
+    "dao_id": "lingnan",
+    "coord": [
+      109.3,
+      22.15
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷167_容州",
+    "name": "容州",
+    "dao_id": "lingnan",
+    "coord": [
+      110.41,
+      22.5
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷167_化州",
+    "name": "化州",
+    "dao_id": "lingnan",
+    "coord": [
+      110.28,
+      21.65
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷167_白州",
+    "name": "白州",
+    "dao_id": "lingnan",
+    "coord": [
+      109.98,
+      22.27
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷167_欽州",
+    "name": "欽州",
+    "dao_id": "lingnan",
+    "coord": [
+      108.73,
+      22.07
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷168_柳州",
+    "name": "柳州",
+    "dao_id": "lingnan",
+    "coord": [
+      109.42,
+      24.33
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷168_宜州",
+    "name": "宜州",
+    "dao_id": "lingnan",
+    "coord": [
+      108.65,
+      24.5
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷168_環州",
+    "name": "環州",
+    "dao_id": "lingnan",
+    "coord": [
+      108.25,
+      24.8
+    ],
+    "source": "CHGIS/考証指定基準点"
+  },
+  {
+    "id": "卷169_太平軍",
+    "name": "太平軍",
+    "dao_id": "lingnan",
+    "coord": [
+      109.12,
+      21.67
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷169_雷州",
+    "name": "雷州",
+    "dao_id": "lingnan",
+    "coord": [
+      109.93,
+      20.92
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷169_儋州",
+    "name": "儋州",
+    "dao_id": "lingnan",
+    "coord": [
+      109.17,
+      19.27
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷169_瓊州",
+    "name": "瓊州",
+    "dao_id": "lingnan",
+    "coord": [
+      110.18,
+      19.45
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷169_萬安州",
+    "name": "萬安州",
+    "dao_id": "lingnan",
+    "coord": [
+      110.24,
+      18.75
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷170_交州",
+    "name": "交州",
+    "dao_id": "lingnan",
+    "coord": [
+      105.85,
+      21.03
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷170_峯州",
+    "name": "峯州",
+    "dao_id": "lingnan",
+    "coord": [
+      105.32,
+      21.3
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷171_愛州",
+    "name": "愛州",
+    "dao_id": "lingnan",
+    "coord": [
+      105.78,
+      19.81
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷171_驩州",
+    "name": "驩州",
+    "dao_id": "lingnan",
+    "coord": [
+      105.68,
+      18.68
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷171_陸州",
+    "name": "陸州",
+    "dao_id": "lingnan",
+    "coord": [
+      107.96,
+      21.56
+    ],
+    "source": "CHGIS/江山時序基準点"
+  },
+  {
+    "id": "卷171_福禄州",
+    "name": "福禄州",
+    "dao_id": "lingnan",
+    "coord": [
+      105.55,
+      19.1
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷171_長州",
+    "name": "長州",
+    "dao_id": "lingnan",
+    "coord": [
+      105.9,
+      20.3
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷171_武峩州",
+    "name": "武峩州",
+    "dao_id": "lingnan",
+    "coord": [
+      105.85,
+      21.6
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷171_芝州",
+    "name": "芝州",
+    "dao_id": "lingnan",
+    "coord": [
+      108.35,
+      24.15
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷171_湯州",
+    "name": "湯州",
+    "dao_id": "lingnan",
+    "coord": [
+      106.8,
+      22.1
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷171_演州",
+    "name": "演州",
+    "dao_id": "lingnan",
+    "coord": [
+      105.6,
+      19.0
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷171_林州",
+    "name": "林州",
+    "dao_id": "lingnan",
+    "coord": [
+      106.5,
+      17.5
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷171_景州",
+    "name": "景州",
+    "dao_id": "lingnan",
+    "coord": [
+      106.5,
+      22.0
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷171_籠州",
+    "name": "籠州",
+    "dao_id": "lingnan",
+    "coord": [
+      106.85,
+      22.35
+    ],
+    "source": "CHGIS/歴史地図集"
+  },
+  {
+    "id": "卷171_環州",
+    "name": "環州",
+    "dao_id": "lingnan",
+    "coord": [
+      108.15,
+      24.65
+    ],
+    "source": "CHGIS/考証指定基準点"
+  }
+]

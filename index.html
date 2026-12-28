@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261228c" />
+  <link rel="stylesheet" href="css/style.css?v=20261228d" />
   <style>
     .back-to-portal-btn {
       display: inline-flex;
@@ -494,7 +494,7 @@
       <div class="control-strip" role="toolbar" aria-label="解析モードとレイヤー切替">
         <div class="mode-switch-group" role="group" aria-label="解析表示モード">
           <button type="button" class="mode-switch-btn is-active" data-mode="polity" title="十三道・州府軍監・県・山川古跡の標準歴史輿図モード">輿図政区</button>
-          <button type="button" class="mode-switch-btn" data-mode="network" title="『四至八到』治所間里程網（治所間2,257本／全描画2,773本／原文抽出3,468件）と三辺測量誤差の可視化">四至八到網</button>
+          <button type="button" class="mode-switch-btn" data-mode="network" title="『四至八到』治所間里程網（近傍1,360本・都城897本［表示専用］／全描画2,773本／原文抽出3,468件）と三辺測量誤差の可視化">四至八到網</button>
           <button type="button" class="mode-switch-btn" data-mode="household" title="唐開元戸数と北宋・皇朝戸数（主戸・客戸）の人口動態比較バブル">唐宋戸口比較</button>
           <button type="button" class="mode-switch-btn" data-mode="landmarks" title="固有表現抽出（NER）で抽出した7,387件の山川・故城・陵墓・祠廟・古跡マップ">山川・名勝古跡</button>
         </div>
@@ -632,7 +632,7 @@
             </button>
           </div>
           <div id="scale-bar-box" aria-hidden="true">
-            <div class="scale-label" id="scale-label-text" title="治所間里程（n=1,765本）の直線距離÷記載里数の実測中央値（Q25=0.295〜Q75=0.423・道路屈曲込）で換算。度量衡換算（約0.56km/里）とは異なる。">500 km (道里換算 約1,381宋里)</div>
+            <div class="scale-label" id="scale-label-text" title="近傍の治所間里程（pref_center, n=1,270本、都城長距離辺除く）の直線距離÷記載里数の実測中央値（Q25=0.280〜Q75=0.440・道路屈曲込）で換算。度量衡換算（約0.56km/里）とは異なる。">500 km (道里換算 約1,405宋里)</div>
             <div class="scale-ruler" id="scale-ruler-bar"></div>
           </div>
         </div>
@@ -685,7 +685,7 @@
         </div>
 
         <div class="disclaimer-box">
-          ※本図は四庫全書本『太平寰宇記』全200巻（巻4・巻119は原闕。巻113〜118は清末『古逸叢書』影宋本で復元［巻114後半は欠］、巻119辰州は残巻・隣州四至により補完）を基にした歴史GISです。道境・州境はボロノイ分割による模式領域です。<strong>1宋里≈0.362km</strong>は度量衡換算（約0.56km/里）ではなく、治所間里程（n=1,765本）の実測中央値（道路屈曲込）です。燕雲十六州・安南・河西西域など太平興国時点で宋の実効支配外の地域も原書が唐旧制として併載（淡色破線で区別）。沿革・県・山川古跡・四夷を中心に和訳を収録（風俗・姓氏・人物は自動和訳・原文併記）。
+          ※本図は四庫全書本『太平寰宇記』全200巻（巻4・巻119は原闕。巻113〜118は清末『古逸叢書』影宋本で復元［巻114後半は欠］、巻119辰州は残巻・隣州四至により補完）を基にした歴史GISです。道境・州境はボロノイ分割による模式領域です。<strong>1宋里≈0.3559km</strong>は度量衡換算（約0.56km/里）ではなく、近傍の治所間里程（pref_center, n=1,270本・都城長距離辺は表示専用）の実測中央値（道路屈曲込）です。三辺測量は双方向近傍辺3本以上の297州に対しHuberロバスト推定で検証（中央値誤差25.3km・平均32.7km・300km超0州）。燕雲十六州・安南・河西西域など太平興国時点で宋の実効支配外の地域も原書が唐旧制として併載（淡色破線で区別）。沿革・県・山川古跡・四夷を中心に和訳を収録（風俗・姓氏・人物は自動和訳・原文併記）。
         </div>
       </aside>
     </main>
@@ -736,7 +736,7 @@
           <div class="stat-card">
             <div class="stat-lbl">② 四至八到・空間三辺測量</div>
             <div class="stat-val" id="modal-stat-edge-val">治所間 2,257 本</div>
-            <div class="stat-sub" id="modal-stat-edge-sub">全描画2,773／原文3,468件｜1宋里≈0.3620km（n=1,765, Q25=0.295–Q75=0.423）</div>
+            <div class="stat-sub" id="modal-stat-edge-sub">近傍1,360・都城897［表示専用］／全描画2,773／原文3,468件｜1宋里≈0.3559km（近傍n=1,270, Q25=0.280–Q75=0.440）</div>
           </div>
         </div>
         <h3 style="font-size:13.5px;color:var(--vermilion);margin:12px 0 6px;">生成済みファイル（ローカル & Google Colab 共通）</h3>
@@ -780,10 +780,10 @@
     </div>
   </noscript>
 
-  <script src="js/china_geo_data.js?v=20261228c"></script>
-  <script src="js/taiping_atlas_data.js?v=20261228c"></script>
-  <script src="js/search_norm.js?v=20261228c"></script>
-  <script src="js/app.js?v=20261228c"></script>
+  <script src="js/china_geo_data.js?v=20261228d"></script>
+  <script src="js/taiping_atlas_data.js?v=20261228d"></script>
+  <script src="js/search_norm.js?v=20261228d"></script>
+  <script src="js/app.js?v=20261228d"></script>
 </body>
 </html>
 
