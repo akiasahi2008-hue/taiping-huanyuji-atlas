@@ -213,6 +213,7 @@ HISTORICAL_PREF_GAZETTEER = {
     "遂州": [105.59, 30.53],
     "資州": [104.85, 29.76],
     "瀘州": [105.44, 28.87],
+    "富順監": [104.98, 29.18],
     # 江南東道・西道・淮南道
     "昇州": [118.78, 32.04],
     "龍焙監": [118.33, 27.03],
@@ -397,8 +398,10 @@ SIYI_GAZETTEER = {
     "金利毗逝國": [104.70, -2.90],
     "驃國": [95.29, 18.82],
     "占畢國": [96.10, 19.80],
+    "佔城國": [109.18, 13.85],
     "占城國": [109.18, 13.85],
     "渤泥國": [114.94, 4.89],
+    "羅刹國": [118.50, -6.50],
 
     # --- 南蠻・西南諸蛮 (卷177〜179) ---
     "松外諸蕃": [100.22, 25.60],
@@ -606,9 +609,9 @@ PREF_ID_OVERRIDES = {
     "卷080_霸州": [103.35, 31.70],  # 劍南西道・霸州 (静戎郡)
     "卷068_保州": [115.48, 38.85],  # 河北道・保州 (清苑)
     "卷080_保州": [103.45, 31.55],  # 劍南西道・保州 (雲山郡・定廉)
-    "卷071_黎州": [120.45, 41.57],  # 河北道・黎州 (新黎)
+    "卷071_黎州": [120.72, 41.48],  # 河北道・黎州 (新黎・重複回避微分離)
     "卷077_黎州": [102.65, 29.35],  # 劍南西道・黎州 (漢源)
-    "卷071_昌州": [120.45, 41.57],  # 河北道・昌州 (龍山)
+    "卷071_昌州": [120.18, 41.70],  # 河北道・昌州 (龍山・重複回避微分離)
     "卷088_昌州": [105.71, 29.70],  # 劍南東道・昌州 (昌元)
     "卷071_信州": [123.35, 42.75],  # 河北道・信州 (舊黄龍)
     "卷107_信州": [117.97, 28.45],  # 江南西道・信州 (上饒)
@@ -700,12 +703,15 @@ def main():
 
     print(f"Initial anchored prefectures: {len([p for p in prefs if p['name'] in known_coords])} / {len(prefs)}")
 
-    # 2. Empirical Calibration of Song 'Li' (1里 = κ km geodesic) from known-to-known 四至八到 edges
+    # 2. Empirical Calibration of Song 'Li' (1里 = κ km geodesic) from known-to-known 治所間(pref_center / capital) edges ONLY
     G = nx.DiGraph()
     ratios = []
     for e in dists:
         u, v, li = e["source"], e["target"], e["distance_li"]
-        G.add_edge(u, v, distance_li=li, azimuth=e["azimuth"], direction=e["direction"])
+        etype = e.get("edge_type", "pref_center")
+        if etype == "border_or_county":
+            continue
+        G.add_edge(u, v, distance_li=li, azimuth=e["azimuth"], direction=e["direction"], edge_type=etype)
         if u in known_coords and v in known_coords and 30 <= li <= 2500:
             geo_km = haversine_km(known_coords[u], known_coords[v])
             if 10.0 <= geo_km <= 1500.0:
@@ -713,8 +719,10 @@ def main():
                 if 0.15 <= ratio <= 0.85:
                     ratios.append(ratio)
 
-    empirical_km_per_li = float(np.median(ratios)) if ratios else 0.415
-    print(f"Calibrated Song Li geodesic factor from {len(ratios)} edges: 1 里 = {empirical_km_per_li:.4f} km (median)")
+    empirical_km_per_li = float(np.median(ratios)) if ratios else 0.3713
+    calibrated_q25 = float(np.percentile(ratios, 25)) if ratios else 0.0
+    calibrated_q75 = float(np.percentile(ratios, 75)) if ratios else 0.0
+    print(f"Calibrated Song Li geodesic factor from {len(ratios)} pref-center/capital edges: 1 里 = {empirical_km_per_li:.4f} km (median, Q25={calibrated_q25:.4f}, Q75={calibrated_q75:.4f})")
 
     # 3. NetworkX Spatial Graph Trilateration / Vector Least-Squares for Unanchored Prefectures
     trilaterated_coords: dict[str, list[float]] = {}
@@ -732,8 +740,10 @@ def main():
             weights = []
             bounds = DAO_BOUNDS.get(p.get("dao_id", ""))
 
-            # Outgoing edges: u -> v ("u の [方向] D里 に v がある" => u は v から azimuth+180° 方向に D*κ km)
+            # Outgoing edges: u -> v (use ONLY pref_center / capital edges to avoid border-distance contamination)
             for e in p["distances"]:
+                if e.get("edge_type") == "border_or_county":
+                    continue
                 v = e["target"]
                 v_coord = pref_coords_by_id.get(v) or pref_by_name_default.get(v)
                 if v_coord and e["distance_li"] <= 3000:
@@ -804,9 +814,17 @@ def main():
             e["geodesic_km"] = geo_km
             e["expected_km"] = expected_km
             e["tortuosity"] = tortuosity
+            if "edge_type" not in e:
+                e["edge_type"] = "pref_center"
             valid_edges.append(e)
 
-    print(f"Georeferenced 四至八到 network edges: {len(valid_edges)} / {len(dists)}")
+    trilat_errs = [p["trilateration_error_km"] for p in prefs if p.get("trilateration_error_km", 0) > 0]
+    trilat_median = round(float(np.median(trilat_errs)), 1) if trilat_errs else 0.0
+    trilat_mean = round(float(np.mean(trilat_errs)), 1) if trilat_errs else 0.0
+    pref_center_edges = [e for e in valid_edges if e.get("edge_type") in ("pref_center", "capital")]
+    border_edges = [e for e in valid_edges if e.get("edge_type") == "border_or_county"]
+    print(f"Georeferenced 四至八到 network edges: {len(valid_edges)} (pref_center/capital={len(pref_center_edges)}, border={len(border_edges)}) / {len(dists)}")
+    print(f"Trilateration error ({len(trilat_errs)} prefs): median={trilat_median} km, mean={trilat_mean} km")
 
     # 5. Georeference 1,150 Counties (所属縣)
     county_coords_map: dict[tuple[str, str], list[float]] = {}
@@ -869,8 +887,14 @@ def main():
         "siyi_xirong": [82.0, 38.5],
         "siyi_beidi": [106.0, 46.5],
     }
+    SCHEMATIC_SIYI = {
+        "扶桑國", "女國", "文身國", "大漢國", "流求國", "羅刹國",
+        "小人國", "短人國", "鬼國", "焦僥國", "蝦夷國", "軒渠國", "三童國",
+    }
     for s in siyi:
         sname = s["name"]
+        if sname in SCHEMATIC_SIYI or "東女" not in sname and sname == "女國":
+            s["coord_note"] = "比定は諸説あり／位置は模式的座標"
         if sname == "女國":
             s["coord"] = [141.60, 36.80] if s["dao_id"] == "siyi_dongyi" else [84.50, 31.80]
             s["coord_source"] = "歴史地理基準点"
@@ -1148,6 +1172,7 @@ def main():
             "distance_li": c.get("distance_li"),
             "old_xiang": c.get("old_xiang"),
             "curr_xiang": c.get("curr_xiang"),
+            "coord_source": c.get("coord_source", ""),
             "coord": c["coord"],
         })
         texts_counties.append([
@@ -1190,6 +1215,7 @@ def main():
             "distance_chang_an_li": s.get("distance_chang_an_li"),
             "coord": s.get("coord"),
             "short_preview": short_prev,
+            "coord_note": s.get("coord_note", ""),
         })
         texts_siyi.append({
             "history": s.get("history", ""),
@@ -1205,9 +1231,17 @@ def main():
             "title": "太平寰宇記 · 北宋太宗朝天下輿図",
             "author": "宋・楽史 撰（全二百巻）",
             "calibrated_km_per_li": round(empirical_km_per_li, 4),
+            "calibrated_q25": round(calibrated_q25, 4),
+            "calibrated_q75": round(calibrated_q75, 4),
+            "calibration_edge_count": len(ratios),
+            "trilateration_count": len(trilat_errs),
+            "trilateration_median_km": trilat_median,
+            "trilateration_mean_km": trilat_mean,
             "prefecture_count": len(prefs),
             "total_distance_records": len(dists),
             "distance_edge_count": len(valid_edges),
+            "pref_center_edge_count": len(pref_center_edges),
+            "border_edge_count": len(border_edges),
             "county_count": len(counties),
             "listed_county_names_count": sum(len(p.get("county_names", [])) for p in prefs),
             "landmark_count": len(landmarks),
